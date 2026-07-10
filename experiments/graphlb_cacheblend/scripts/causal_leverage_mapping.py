@@ -25,6 +25,7 @@ from laptop_blend_smoke_v1 import (
 from laptop_fixed_ratio_baseline import (
     build_full_prefill_llm,
     build_prompt_sequence,
+    repeated,
 )
 
 
@@ -129,10 +130,59 @@ def generate(
 
 def prompt_map() -> dict[str, list[int]]:
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+    prompts = dict(build_prompt_sequence())
+    original = prompts["ORIGINAL"]
+    inserted = prompts["INSERTED"]
+    system_prompt, chunk_a, chunk_b, question = original
+    chunk_c = inserted[2]
+    contradiction = repeated(
+        "These systems share no common design principle: the Apollo "
+        "computer depended on rigid centralized control, while Graph-LB "
+        "requires unconstrained decentralized adaptation. "
+    )
+    semantic_replacement = repeated(
+        "Graph-LB represents interacting components as a directed dynamic "
+        "network. Observable state, delayed coupling, residual deformation, "
+        "and curvature guide bounded interventions under resource limits. "
+    )
+    prompts.update(
+        {
+            "CONTRADICTORY_INSERTION": [
+                system_prompt,
+                chunk_a,
+                contradiction,
+                chunk_b,
+                question,
+            ],
+            "SEMANTIC_REPLACEMENT": [
+                system_prompt,
+                chunk_a,
+                semantic_replacement,
+                question,
+            ],
+            "MULTIPLE_EDITS": [
+                system_prompt,
+                chunk_b,
+                chunk_c,
+                contradiction,
+                question,
+            ],
+        }
+    )
     return {
         label: encode_prompt(tokenizer, parts)
-        for label, parts in build_prompt_sequence()
+        for label, parts in prompts.items()
     }
+
+
+def worker_precondition_labels(args: argparse.Namespace) -> list[str]:
+    if args.precondition_labels:
+        return [
+            label.strip()
+            for label in args.precondition_labels.split(",")
+            if label.strip()
+        ]
+    return [args.source_label]
 
 
 def configure_cacheblend_worker(args: argparse.Namespace) -> None:
@@ -153,7 +203,11 @@ def configure_cacheblend_worker(args: argparse.Namespace) -> None:
 def run_worker(args: argparse.Namespace) -> None:
     args.run_dir.mkdir(parents=True, exist_ok=False)
     prompts = prompt_map()
-    if args.source_label not in prompts or args.target_label not in prompts:
+    precondition_labels = worker_precondition_labels(args)
+    if (
+        any(label not in prompts for label in precondition_labels)
+        or args.target_label not in prompts
+    ):
         raise SystemExit("Unknown source or target prompt label")
     sampling_params = SamplingParams(
         temperature=0.0,
@@ -173,16 +227,26 @@ def run_worker(args: argparse.Namespace) -> None:
         configure_cacheblend_worker(args)
         with build_llm() as llm:
             Path("/tmp/graphlb_reset_trigger").touch()
-            generate(llm, prompts[args.source_label], sampling_params)
+            for label in precondition_labels:
+                generate(llm, prompts[label], sampling_params)
 
-            if args.ablated_block is not None:
+            intervened_block = (
+                args.intervened_block
+                if args.intervened_block is not None
+                else args.ablated_block
+            )
+            operation = args.intervention_operation
+            if operation is None and args.ablated_block is not None:
+                operation = "remove"
+            if intervened_block is not None:
                 write_json(
                     args.run_dir / "ablation_control.json",
                     {
-                        "block_index": args.ablated_block,
+                        "block_index": intervened_block,
                         "layer_id": args.layer_id,
+                        "operation": operation,
                         "request_id": (
-                            f"ablation:target:{args.target_label}"
+                            f"{operation}:target:{args.target_label}"
                         ),
                     },
                 )
@@ -196,10 +260,13 @@ def run_worker(args: argparse.Namespace) -> None:
         {
             "condition": args.condition,
             "source_label": args.source_label,
+            "precondition_labels": precondition_labels,
             "target_label": args.target_label,
             "budget": args.budget,
             "layer_id": args.layer_id,
             "ablated_block_index": args.ablated_block,
+            "intervention_operation": args.intervention_operation,
+            "intervened_block_index": args.intervened_block,
             "policy": POLICY_NAME,
             "lambda": POLICY_LAMBDA,
             "model": MODEL_NAME,
@@ -213,6 +280,8 @@ def launch_worker(
     condition: str,
     run_dir: Path,
     ablated_block: int | None = None,
+    intervention_operation: str | None = None,
+    intervened_block: int | None = None,
 ) -> dict[str, Any]:
     command = [
         sys.executable,
@@ -224,6 +293,8 @@ def launch_worker(
         str(run_dir),
         "--source-label",
         args.source_label,
+        "--precondition-labels",
+        args.precondition_labels or "",
         "--target-label",
         args.target_label,
         "--budget",
@@ -237,6 +308,12 @@ def launch_worker(
     ]
     if ablated_block is not None:
         command.extend(["--ablated-block", str(ablated_block)])
+    if intervention_operation is not None:
+        command.extend(
+            ["--intervention-operation", intervention_operation]
+        )
+    if intervened_block is not None:
+        command.extend(["--intervened-block", str(intervened_block)])
 
     completed = subprocess.run(
         command,
@@ -614,18 +691,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--worker", action="store_true")
     parser.add_argument(
         "--condition",
-        choices=("teacher", "intact", "ablation"),
+        choices=("teacher", "intact", "ablation", "addition"),
     )
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--analyze-dir", type=Path)
     parser.add_argument("--source-label", default="ORIGINAL")
+    parser.add_argument("--precondition-labels", default="")
     parser.add_argument("--target-label", default="REORDERED")
     parser.add_argument("--budget", type=float, default=DEFAULT_BUDGET)
     parser.add_argument("--layer-id", type=int, default=DEFAULT_LAYER_ID)
     parser.add_argument("--max-tokens", type=int, default=16)
     parser.add_argument("--seed", type=int, default=173)
     parser.add_argument("--ablated-block", type=int)
+    parser.add_argument(
+        "--intervention-operation",
+        choices=("remove", "add"),
+    )
+    parser.add_argument("--intervened-block", type=int)
     parser.add_argument("--max-ablations", type=int, default=0)
     parser.add_argument("--intact-repeats", type=int, default=2)
     args = parser.parse_args()

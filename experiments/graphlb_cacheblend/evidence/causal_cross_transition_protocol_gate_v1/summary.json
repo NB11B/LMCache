@@ -1,0 +1,1290 @@
+{
+  "budget": 0.2,
+  "created_at": "2026-07-10T21:32:11.285624+00:00",
+  "lambda": 0.859,
+  "layer_id": 1,
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "policy": "graphlb_residual_boundary_v1",
+  "pooled_add_ci": {
+    "ci_high": 0.045736381673881624,
+    "ci_low": -0.3669550736961451,
+    "mean": -0.1493454957740672
+  },
+  "pooled_add_correlations": {
+    "boundary_distance_tokens": {
+      "n": 7,
+      "spearman": -0.20597146021777488,
+      "spearman_p": 0.6577017474986377
+    },
+    "coherence_rank": {
+      "n": 7,
+      "spearman": -0.18698939800169145,
+      "spearman_p": 0.6880774133103689
+    },
+    "curvature": {
+      "n": 7,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "entropy": {
+      "n": 7,
+      "spearman": -0.009940534656094301,
+      "spearman_p": 0.9831252580012146
+    },
+    "graphlb_score": {
+      "n": 7,
+      "spearman": 0.18698939800169145,
+      "spearman_p": 0.6880774133103689
+    },
+    "inverted_coherence_rank": {
+      "n": 7,
+      "spearman": 0.18698939800169145,
+      "spearman_p": 0.6880774133103689
+    },
+    "pressure": {
+      "n": 7,
+      "spearman": 0.30815657433892335,
+      "spearman_p": 0.5013381752073726
+    },
+    "recursive_pressure": {
+      "n": 7,
+      "spearman": 0.30815657433892335,
+      "spearman_p": 0.5013381752073726
+    },
+    "residual_rank": {
+      "n": 7,
+      "spearman": 0.18698939800169145,
+      "spearman_p": 0.6880774133103689
+    },
+    "teacher_error": {
+      "n": 7,
+      "spearman": 0.5864915447095638,
+      "spearman_p": 0.16634106954258907
+    }
+  },
+  "pooled_remove_ci": {
+    "ci_high": 0.3087537462537462,
+    "ci_low": -0.26786963036963035,
+    "mean": 0.026989676989676976
+  },
+  "pooled_remove_correlations": {
+    "boundary_distance_tokens": {
+      "n": 7,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "coherence_rank": {
+      "n": 7,
+      "spearman": -0.46153846153846156,
+      "spearman_p": 0.29718230565673054
+    },
+    "curvature": {
+      "n": 7,
+      "spearman": -0.21182963643408084,
+      "spearman_p": 0.6484004847141032
+    },
+    "entropy": {
+      "n": 7,
+      "spearman": 0.306697807541074,
+      "spearman_p": 0.5034720013693461
+    },
+    "graphlb_score": {
+      "n": 7,
+      "spearman": 0.46153846153846156,
+      "spearman_p": 0.29718230565673054
+    },
+    "inverted_coherence_rank": {
+      "n": 7,
+      "spearman": 0.46153846153846156,
+      "spearman_p": 0.29718230565673054
+    },
+    "pressure": {
+      "n": 7,
+      "spearman": 0.14312564351916787,
+      "spearman_p": 0.7595033875742279
+    },
+    "recursive_pressure": {
+      "n": 7,
+      "spearman": 0.14312564351916787,
+      "spearman_p": 0.7595033875742279
+    },
+    "residual_rank": {
+      "n": 7,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "teacher_error": {
+      "n": 7,
+      "spearman": -0.14312564351916787,
+      "spearman_p": 0.7595033875742279
+    }
+  },
+  "source_roots": [
+    "/home/natebnateb/work/lmcache-graphlb/LMCache-cu130/outputs/graphlb_cacheblend/causal_cross_transition_v1/20260710T210532Z",
+    "/home/natebnateb/work/lmcache-graphlb/LMCache-cu130/outputs/graphlb_cacheblend/causal_cross_transition_v1/20260710T212311Z"
+  ],
+  "threshold": 0.05,
+  "transition_summaries": [
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": -0.32638888888888884,
+        "ci_low": -0.32638888888888884,
+        "mean": -0.32638888888888884
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 0,
+        "essential_selected": 1,
+        "harmful_addition": 1,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 0
+      },
+      "intact_error_mass": 0.8227352165099805,
+      "intact_quality": {
+        "edit_distance": 2,
+        "exact_match": false,
+        "jaccard": 0.9375,
+        "output_token_ids_sha256": "f096a5fe4aa01d1a851bcfbd86fb3343ed3db57388276097b5e1a051ef82cf70",
+        "total_request_seconds": 0.9893743709999967,
+        "ttft_seconds": 0.8258826732635498
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        24
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.6458333333333333,
+        "ci_low": 0.6458333333333333,
+        "mean": 0.6458333333333333
+      },
+      "sampled_omitted_blocks": [
+        24
+      ],
+      "selected_blocks": [
+        2,
+        3,
+        4,
+        5,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        44,
+        60
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.08333333333333333,
+      "target_label": "REORDERED",
+      "threshold": 0.05,
+      "transition_type": "reordered"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": -0.4375,
+        "ci_low": -0.4375,
+        "mean": -0.4375
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 0,
+        "essential_selected": 0,
+        "harmful_addition": 1,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 1
+      },
+      "intact_error_mass": 0.9358052145895803,
+      "intact_quality": {
+        "edit_distance": 9,
+        "exact_match": false,
+        "jaccard": 0.4375,
+        "output_token_ids_sha256": "a7f5657acba663f4a3bb52f785596d6559663b3d8435748949b472916166a4e4",
+        "total_request_seconds": 0.8555506110000124,
+        "ttft_seconds": 0.7135510444641113
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.028409090909090884,
+        "ci_low": 0.028409090909090884,
+        "mean": 0.028409090909090884
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.16666666666666666,
+      "target_label": "DELETED",
+      "threshold": 0.05,
+      "transition_type": "deleted"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": -0.009523809523809545,
+        "ci_low": -0.009523809523809545,
+        "mean": -0.009523809523809545
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 1,
+        "essential_selected": 0,
+        "harmful_addition": 0,
+        "harmful_selected": 1,
+        "missed_critical": 0,
+        "redundant_selected": 0
+      },
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 15,
+        "exact_match": false,
+        "jaccard": 0.2,
+        "output_token_ids_sha256": "6d7879abd5de8ab643edab9a39e844b6f045a85b046ba3561aa615d7962e1919",
+        "total_request_seconds": 1.3841753639999865,
+        "ttft_seconds": 1.2605714797973633
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": -0.709090909090909,
+        "ci_low": -0.709090909090909,
+        "mean": -0.709090909090909
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.2,
+      "target_label": "INSERTED",
+      "threshold": 0.05,
+      "transition_type": "inserted"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": 0.32323232323232326,
+        "ci_low": 0.32323232323232326,
+        "mean": 0.32323232323232326
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 0,
+        "essential_selected": 1,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 1,
+        "redundant_selected": 0
+      },
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 7,
+        "exact_match": false,
+        "jaccard": 0.45454545454545453,
+        "output_token_ids_sha256": "6278be0013dac3d079f5c16be7dc72b3d0cecb5540d29afd79633c51f17d8af1",
+        "total_request_seconds": 0.8609859700000015,
+        "ttft_seconds": 0.7307815551757812
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.22377622377622375,
+        "ci_low": 0.22377622377622375,
+        "mean": 0.22377622377622375
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.2,
+      "target_label": "CONTRADICTORY_INSERTION",
+      "threshold": 0.05,
+      "transition_type": "contradictory_insertion"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 1,
+        "essential_selected": 0,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 1
+      },
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 16,
+        "exact_match": false,
+        "jaccard": 0.0,
+        "output_token_ids_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "total_request_seconds": 0.7013286129999869,
+        "ttft_seconds": 0.7006196975708008
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.2,
+      "target_label": "SEMANTIC_REPLACEMENT",
+      "threshold": 0.05,
+      "transition_type": "semantic_replacement"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 1,
+        "essential_selected": 0,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 1
+      },
+      "intact_error_mass": 0.9204659789469707,
+      "intact_quality": {
+        "edit_distance": 16,
+        "exact_match": false,
+        "jaccard": 0.0,
+        "output_token_ids_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "total_request_seconds": 0.1116447850000668,
+        "ttft_seconds": 0.11108136177062988
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL",
+        "REORDERED"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        23,
+        28,
+        39,
+        44,
+        45,
+        52,
+        53,
+        55,
+        59,
+        60,
+        61
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.08333333333333333,
+      "target_label": "ORIGINAL",
+      "threshold": 0.05,
+      "transition_type": "return_to_prior"
+    },
+    {
+      "add_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_delta_q_ci": {
+        "ci_high": -0.5952380952380952,
+        "ci_low": -0.5952380952380952,
+        "mean": -0.5952380952380952
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 0,
+        "essential_selected": 0,
+        "harmful_addition": 1,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 1
+      },
+      "intact_error_mass": 0.8594323660881458,
+      "intact_quality": {
+        "edit_distance": 4,
+        "exact_match": false,
+        "jaccard": 0.6666666666666666,
+        "output_token_ids_sha256": "9a4d706fffa4144612daabb445863c9100c6efe135f1efe073d0a0d2836a0e8c",
+        "total_request_seconds": 1.1657749599999079,
+        "ttft_seconds": 1.0358545780181885
+      },
+      "is_partial": true,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_correlations": {
+        "boundary_distance_tokens": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 1,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "remove_delta_q_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "sampled_omitted_blocks": [
+        1
+      ],
+      "selected_blocks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "selected_blocks_tested": [
+        2
+      ],
+      "selected_test_coverage": 0.14285714285714285,
+      "target_label": "MULTIPLE_EDITS",
+      "threshold": 0.05,
+      "transition_type": "multiple_simultaneous_edits"
+    }
+  ],
+  "transitions_completed": [
+    "reordered",
+    "deleted",
+    "inserted",
+    "contradictory_insertion",
+    "semantic_replacement",
+    "return_to_prior",
+    "multiple_simultaneous_edits"
+  ]
+}

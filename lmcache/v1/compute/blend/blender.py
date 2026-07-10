@@ -497,6 +497,8 @@ class LMCBlender:
             # selector without replacement. The layer guard keeps the
             # intervention local when multiple check layers are enabled.
             ablated_block_index = None
+            added_block_index = None
+            intervention_operation = None
             runtime_request_id = os.environ.get("GRAPHLB_REQUEST_ID")
             ablation_block_str = os.environ.get(
                 "GRAPHLB_ABLATE_BLOCK_INDEX", ""
@@ -514,6 +516,9 @@ class LMCBlender:
                         control = json.loads(control_file.read_text())
                         ablation_block_str = str(control["block_index"])
                         ablation_layer_str = str(control["layer_id"])
+                        intervention_operation = control.get(
+                            "operation", "remove"
+                        )
                         runtime_request_id = control.get(
                             "request_id", runtime_request_id
                         )
@@ -545,13 +550,47 @@ class LMCBlender:
             if candidate is not None and (
                 ablation_layer is None or ablation_layer == layer_id
             ):
-                if torch.any(top_block_indices == candidate):
-                    ablated_block_index = candidate
-                    top_block_indices = top_block_indices[
-                        top_block_indices != candidate
-                    ]
+                if (
+                    intervention_operation in (None, "remove")
+                    and torch.any(top_block_indices == candidate)
+                ):
+                    intervention_operation = "remove"
+                    if top_block_indices.numel() <= 1:
+                        logger.warning(
+                            "[GraphLB Causal] Refusing to remove sole "
+                            "selected block %d at layer %d",
+                            candidate,
+                            layer_id,
+                        )
+                    else:
+                        ablated_block_index = candidate
+                        top_block_indices = top_block_indices[
+                            top_block_indices != candidate
+                        ]
+                        logger.info(
+                            "[GraphLB Causal] Removed selected block %d at "
+                            "layer %d without replacement",
+                            candidate,
+                            layer_id,
+                        )
+                elif (
+                    intervention_operation == "add"
+                    and 0 <= candidate < B
+                    and not torch.any(top_block_indices == candidate)
+                ):
+                    added_block_index = candidate
+                    top_block_indices = torch.cat(
+                        [
+                            top_block_indices,
+                            torch.tensor(
+                                [candidate],
+                                device=top_block_indices.device,
+                                dtype=top_block_indices.dtype,
+                            ),
+                        ]
+                    )
                     logger.info(
-                        "[GraphLB Causal] Removed selected block %d at "
+                        "[GraphLB Causal] Added omitted block %d at "
                         "layer %d without replacement",
                         candidate,
                         layer_id,
@@ -619,6 +658,8 @@ class LMCBlender:
                 "frozen_selected_block_indices": frozen_selected_blocks,
                 "actual_selected_block_indices": actual_selected_blocks,
                 "ablated_block_index": ablated_block_index,
+                "added_block_index": added_block_index,
+                "intervention_operation": intervention_operation,
             }
             with request_log_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(req_record) + "\n")
@@ -630,6 +671,18 @@ class LMCBlender:
                 b_start = b * 8
                 b_end = min(total_len, (b + 1) * 8)
                 tokens_in_block = tokens_list[b_start:b_end]
+                if chunk_boundaries:
+                    boundary_distance = min(
+                        0
+                        if b_start <= boundary < b_end
+                        else min(
+                            abs(b_start - boundary),
+                            abs((b_end - 1) - boundary),
+                        )
+                        for boundary in chunk_boundaries
+                    )
+                else:
+                    boundary_distance = None
                 node_rec = {
                     "timestamp": req_timestamp,
                     "layer_id": layer_id,
@@ -648,7 +701,14 @@ class LMCBlender:
                     in frozen_selected_blocks,
                     "selected_after_ablation": b
                     in actual_selected_blocks,
+                    "selected_after_intervention": b
+                    in actual_selected_blocks,
                     "ablated_block_index": ablated_block_index,
+                    "added_block_index": added_block_index,
+                    "intervention_operation": intervention_operation,
+                    "token_start": b_start,
+                    "token_end": b_end,
+                    "boundary_distance_tokens": boundary_distance,
                     # Populated by the offline causal-leverage analysis.
                     "estimated_causal_contribution": None,
                     "tokens": tokens_in_block,
