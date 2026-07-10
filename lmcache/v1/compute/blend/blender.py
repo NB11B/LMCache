@@ -157,6 +157,7 @@ class LMCBlender:
         original_top_indices: torch.Tensor,
     ):
         try:
+            selector_started = time.perf_counter()
             # Check for cross-process reset trigger file
             trigger_file = Path("/tmp/graphlb_reset_trigger")
             if trigger_file.exists():
@@ -451,29 +452,110 @@ class LMCBlender:
                 ranks = torch.argsort(torch.argsort(x)).to(torch.float32)
                 return ranks / (x.shape[0] - 1)
 
-            # Local Controller ranking score using percentile ranks and empirical signs
+            # ── graphlb_residual_boundary_v1 ──────────────────────────
+            #
+            # Local selector policy.  Canonical formulation:
+            #
+            #   S_i  =  λ · R̂_i  +  (1 − λ) · (1 − ρ̂_i)
+            #
+            # where R̂ and ρ̂ are percentile ranks of residual and
+            # coherence respectively.
+            #
+            #   • R̂  measures cache invalidity (stale state).
+            #   • (1 − ρ̂) identifies structural boundaries — blocks
+            #     whose local deformation is not concentrated into a
+            #     stable low-dimensional mode.
+            #
+            # Design rule: every term entering the score must be on a
+            # comparable scale (percentile rank, robust z-score, or
+            # min-max within request).  Mixing raw and normalized
+            # terms is prohibited.
+            #
+            # Empirical optimum on TinyLlama benchmark: λ = 0.859.
+            # ─────────────────────────────────────────────────────────
             rho_hat = percentile_rank(coherence)
             R_hat = percentile_rank(block_residuals)
 
-            L_blocks = (
-                0.45 * rho_hat +
-                0.35 * R_hat
-            )
-
-            # Get alpha for blending CacheBlend and GraphLB rankings (default: 0.0, i.e. pure GraphLB)
-            alpha_str = os.environ.get("GRAPHLB_ALPHA", "0.0")
+            # λ: residual weight.  Default 0.859 (≈ α=0.75 in the
+            # original two-stage blend, which expands to
+            # 0.75·R̂ + 0.25·(0.5625·(1−ρ̂) + 0.4375·R̂) = 0.859·R̂ + 0.141·(1−ρ̂)).
+            lambda_str = os.environ.get("GRAPHLB_LAMBDA", "0.859")
             try:
-                alpha = float(alpha_str)
+                lam = float(lambda_str)
             except ValueError:
-                alpha = 0.0
+                lam = 0.859
 
-            # Blended block ranking score
-            L_blended = alpha * block_residuals + (1.0 - alpha) * L_blocks
+            L_blended = lam * R_hat + (1.0 - lam) * (1.0 - rho_hat)
 
             # Select top blocks by ranking score
             k_blocks = max(1, int(B * B_budget))
             k_blocks = min(k_blocks, B)
-            top_block_indices = torch.topk(L_blended, k=k_blocks).indices
+            frozen_top_block_indices = torch.topk(L_blended, k=k_blocks).indices
+            top_block_indices = frozen_top_block_indices
+
+            # Phase IV causal intervention: remove one block from the frozen
+            # selector without replacement. The layer guard keeps the
+            # intervention local when multiple check layers are enabled.
+            ablated_block_index = None
+            runtime_request_id = os.environ.get("GRAPHLB_REQUEST_ID")
+            ablation_block_str = os.environ.get(
+                "GRAPHLB_ABLATE_BLOCK_INDEX", ""
+            )
+            ablation_layer_str = os.environ.get(
+                "GRAPHLB_ABLATE_LAYER_ID", ""
+            )
+            control_file_str = os.environ.get(
+                "GRAPHLB_ABLATION_CONTROL_FILE", ""
+            )
+            if control_file_str:
+                control_file = Path(control_file_str)
+                if control_file.exists():
+                    try:
+                        control = json.loads(control_file.read_text())
+                        ablation_block_str = str(control["block_index"])
+                        ablation_layer_str = str(control["layer_id"])
+                        runtime_request_id = control.get(
+                            "request_id", runtime_request_id
+                        )
+                    except (KeyError, OSError, ValueError, TypeError):
+                        logger.exception(
+                            "Ignoring invalid GraphLB ablation control file %s",
+                            control_file,
+                        )
+            try:
+                candidate = (
+                    int(ablation_block_str)
+                    if ablation_block_str
+                    else None
+                )
+                ablation_layer = (
+                    int(ablation_layer_str)
+                    if ablation_layer_str
+                    else None
+                )
+            except ValueError:
+                candidate = None
+                ablation_layer = None
+                logger.warning(
+                    "Ignoring invalid GraphLB causal ablation settings: "
+                    "block=%r layer=%r",
+                    ablation_block_str,
+                    ablation_layer_str,
+                )
+            if candidate is not None and (
+                ablation_layer is None or ablation_layer == layer_id
+            ):
+                if torch.any(top_block_indices == candidate):
+                    ablated_block_index = candidate
+                    top_block_indices = top_block_indices[
+                        top_block_indices != candidate
+                    ]
+                    logger.info(
+                        "[GraphLB Causal] Removed selected block %d at "
+                        "layer %d without replacement",
+                        candidate,
+                        layer_id,
+                    )
             
             # Map block indices to token indices
             top_token_indices = (top_block_indices.unsqueeze(-1) * 8 + torch.arange(8, device=top_block_indices.device)).view(-1)
@@ -484,6 +566,10 @@ class LMCBlender:
             proposed_set = set(top_token_indices.tolist())
             original_set = set(original_top_indices.tolist())
             overlap = len(proposed_set.intersection(original_set)) / len(original_set) if original_set else 1.0
+            frozen_selected_blocks = sorted(
+                frozen_top_block_indices.tolist()
+            )
+            actual_selected_blocks = sorted(top_block_indices.tolist())
 
             # Store states in history
             self.prev_P = P.detach()
@@ -504,12 +590,18 @@ class LMCBlender:
                 f"laplacian_energy={laplacian_energy:.4f}, overlap={overlap:.4f}, hash={selected_mask_hash}"
             )
 
-            out_dir = Path("outputs/graphlb_cacheblend/shadow_logs")
+            out_dir = Path(
+                os.environ.get(
+                    "GRAPHLB_LOG_DIR",
+                    "outputs/graphlb_cacheblend/shadow_logs",
+                )
+            )
             out_dir.mkdir(parents=True, exist_ok=True)
             
             request_log_path = out_dir / "shadow_request_log.jsonl"
             req_record = {
                 "timestamp": time.time(),
+                "request_id": runtime_request_id,
                 "layer_id": layer_id,
                 "prompt_tokens": total_len,
                 "regime": regime,
@@ -522,6 +614,11 @@ class LMCBlender:
                 "laplacian_energy": laplacian_energy,
                 "overlap_fraction": overlap,
                 "selected_mask_hash": selected_mask_hash,
+                "selector_time_seconds": time.perf_counter()
+                - selector_started,
+                "frozen_selected_block_indices": frozen_selected_blocks,
+                "actual_selected_block_indices": actual_selected_blocks,
+                "ablated_block_index": ablated_block_index,
             }
             with request_log_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(req_record) + "\n")
@@ -544,6 +641,16 @@ class LMCBlender:
                     "recursive_pressure": h[b].item(),
                     "pressure_score": pressure_score[b].item(),
                     "block_error": block_errors[b].item(),
+                    "residual_rank": R_hat[b].item(),
+                    "coherence_rank": rho_hat[b].item(),
+                    "graphlb_score": L_blended[b].item(),
+                    "selected_by_frozen_policy": b
+                    in frozen_selected_blocks,
+                    "selected_after_ablation": b
+                    in actual_selected_blocks,
+                    "ablated_block_index": ablated_block_index,
+                    # Populated by the offline causal-leverage analysis.
+                    "estimated_causal_contribution": None,
                     "tokens": tokens_in_block,
                 }
                 node_records.append(node_rec)

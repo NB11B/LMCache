@@ -1,0 +1,92 @@
+{
+  "budget": 0.2,
+  "created_at": "2026-07-10T20:40:17.916630+00:00",
+  "effective_budget": 0.19047619047619047,
+  "intact_error_mass": 0.8227352165099805,
+  "intact_quality": {
+    "edit_distance": 2,
+    "exact_match": false,
+    "jaccard": 0.9375,
+    "output_token_ids_sha256": "f096a5fe4aa01d1a851bcfbd86fb3343ed3db57388276097b5e1a051ef82cf70",
+    "total_request_seconds": 1.1410315210000022,
+    "ttft_seconds": 0.9961996078491211
+  },
+  "intact_repeats": 2,
+  "lambda": 0.859,
+  "layer_id": 1,
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "policy": "graphlb_residual_boundary_v1",
+  "predictor_correlations": {
+    "coherence_rank": {
+      "pearson": 0.4431605003997587,
+      "pearson_p": 0.14905020748319986,
+      "spearman": 0.4409342521371097,
+      "spearman_p": 0.15134626094905274
+    },
+    "curvature": {
+      "pearson": null,
+      "pearson_p": null,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "entropy": {
+      "pearson": -0.38283262265519385,
+      "pearson_p": 0.21934025186387068,
+      "spearman": -0.2998352914532346,
+      "spearman_p": 0.3437165914134922
+    },
+    "graphlb_score": {
+      "pearson": 0.5342627237788479,
+      "pearson_p": 0.07355456704895719,
+      "spearman": 0.5291211025645316,
+      "spearman_p": 0.07690437763509983
+    },
+    "inverted_coherence_rank": {
+      "pearson": -0.44316050039975863,
+      "pearson_p": 0.14905020748319986,
+      "spearman": -0.4409342521371097,
+      "spearman_p": 0.15134626094905274
+    },
+    "pressure": {
+      "pearson": 0.2912160286675846,
+      "pearson_p": 0.3584332928888778,
+      "spearman": 0.31394518752162215,
+      "spearman_p": 0.3203402281593826
+    },
+    "recursive_pressure": {
+      "pearson": 0.4653269186647792,
+      "pearson_p": 0.1274035897106142,
+      "spearman": 0.4338793041029159,
+      "spearman_p": 0.15877123391969963
+    },
+    "residual_rank": {
+      "pearson": 0.5937651944142873,
+      "pearson_p": 0.04179776658990212,
+      "spearman": 0.5714507907696942,
+      "spearman_p": 0.05225900286822942
+    },
+    "teacher_error": {
+      "pearson": 0.7934607984045097,
+      "pearson_p": 0.002068262074675287,
+      "spearman": 0.6420002711116317,
+      "spearman_p": 0.024399403532839637
+    }
+  },
+  "selected_blocks": [
+    2,
+    3,
+    4,
+    5,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    44,
+    60
+  ],
+  "source_label": "ORIGINAL",
+  "target_label": "REORDERED",
+  "teacher_output_hash": "8dcad993787dae34cd08a0bbc897c28041907370dea32d427e52b0baae6e8451"
+}
