@@ -25,7 +25,9 @@ def setup_lmcache_environment() -> None:
     os.environ["LMCACHE_BLEND_SPECIAL_STR"] = BLEND_SPECIAL_STR
     os.environ["LMCACHE_USE_LAYERWISE"] = "True"
     os.environ["LMCACHE_BLEND_CHECK_LAYERS"] = "1"
-    os.environ["LMCACHE_BLEND_RECOMPUTE_RATIOS"] = "0.15"
+    os.environ["LMCACHE_BLEND_RECOMPUTE_RATIOS"] = os.getenv(
+        "LMCACHE_BLEND_RECOMPUTE_RATIOS", "0.15"
+    )
     os.environ["LMCACHE_LOCAL_CPU"] = "True"
     os.environ["LMCACHE_MAX_LOCAL_CPU_SIZE"] = os.getenv(
         "LMCACHE_MAX_LOCAL_CPU_SIZE", "2"
@@ -79,6 +81,7 @@ def build_llm() -> LLM:
         gpu_memory_utilization=GPU_MEMORY_UTILIZATION,
         enable_prefix_caching=False,
         enforce_eager=True,
+        disable_log_stats=False,
     )
     try:
         yield llm
