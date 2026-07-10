@@ -1,0 +1,7 @@
+python 3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]
+torch 2.11.0+cu129 12.9
+vllm 0.24.0
+cuda available True
+device NVIDIA GeForce RTX 5070 Laptop GPU
+vllm root /home/natebnateb/work/lmcache-graphlb/LMCache/.venv/lib/python3.12/site-packages/vllm
+extension /home/natebnateb/work/lmcache-graphlb/LMCache/.venv/lib/python3.12/site-packages/vllm/_C_stable_libtorch.abi3.so

@@ -1,0 +1,19 @@
+chunk_size: 64
+
+local_cpu: true
+max_local_cpu_size: 2.0
+
+use_layerwise: true
+enable_blending: true
+
+blend_check_layers:
+  - 1
+
+blend_recompute_ratios:
+  - 0.15
+
+blend_min_tokens: 64
+blend_special_str: " [BLEND_SEP] "
+
+extra_config:
+  enable_sparse: false

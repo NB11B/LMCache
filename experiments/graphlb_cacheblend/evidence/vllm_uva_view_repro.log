@@ -1,0 +1,9 @@
+free(): invalid pointer
+Fatal Python error: Aborted
+
+Current thread 0x00007a0abd23a540 (most recent call first):
+  File "/home/natebnateb/work/lmcache-graphlb/LMCache/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1269 in __call__
+  File "/home/natebnateb/work/lmcache-graphlb/LMCache/.venv/lib/python3.12/site-packages/vllm/utils/torch_utils.py", line 809 in get_accelerator_view_from_cpu_tensor
+  File "/mnt/c/Users/nateb/Documents/Codex/2026-07-10/files-mentioned-by-the-user-laptop/work/repro_vllm_uva_view.py", line 16 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, regex._regex, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, psutil._psutil_linux, xxhash._xxhash, markupsafe._speedups (total: 26)

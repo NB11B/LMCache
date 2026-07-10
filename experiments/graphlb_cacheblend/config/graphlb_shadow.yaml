@@ -1,0 +1,75 @@
+mode: shadow
+
+random_seed: 173
+
+node_definition:
+  token_block_size: 8
+  projection_dimension: 32
+  lb_rank: 4
+
+observed_layers:
+  - 1
+
+history:
+  length: 8
+  decay: 0.80
+
+graph:
+  directed: true
+  edge_lags:
+    - 1
+    - 2
+    - 4
+
+  edges:
+    temporal_self: true
+    causal_previous_block: true
+    layer_flow: true
+    cross_chunk_boundary: true
+    query_to_content: true
+    historical_similarity: true
+
+pressure:
+  minimum: -5.0
+  maximum: 5.0
+  activation_quantile: 0.80
+
+weights:
+  key_deformation: 0.60
+  value_deformation: 0.60
+  residual: 1.00
+  coherence_loss: 0.50
+  curvature: 0.80
+  spectral_entropy: 0.50
+  transport_pressure: 0.70
+  edge_imbalance: 0.80
+  query_relevance: 0.70
+  historical_pressure: 0.90
+
+regimes:
+  stable:
+    maximum_recompute_ratio: 0.00
+
+  coherent_transport:
+    maximum_recompute_ratio: 0.15
+
+  boundary_rupture:
+    maximum_recompute_ratio: 0.60
+    boundary_radius_tokens: 8
+
+  distributed_deformation:
+    maximum_recompute_ratio: 0.40
+
+  structural_novelty:
+    maximum_recompute_ratio: 1.00
+
+fallback:
+  full_request_collapse_fraction: 0.50
+
+logging:
+  output_directory: outputs/graphlb_cacheblend/graphlb
+  save_request_records: true
+  save_node_records: true
+  save_edge_records: true
+  save_selected_indices: true
+  save_regime_transitions: true
