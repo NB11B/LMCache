@@ -68,6 +68,8 @@ class LMCBlender:
         self.prev_P = None
         self.prev_h = None
         self.prev_z_avg = None
+        self.prev_avg_pressure = None
+        self.prev_avg_entropy = None
         self.current_tokens = None
         self.separator_token_ids = None
         self.tokenizer = None
@@ -351,28 +353,57 @@ class LMCBlender:
             )
             pressure_score = torch.nan_to_num(pressure_score, nan=0.0)
 
-            # 15. Regimes and Proposed recomputation ratio
-            avg_score = torch.mean(pressure_score).item()
-            
-            if avg_score < 0.15:
-                regime = "Stable"
-                proposed_ratio = 0.0
-            elif avg_score < 0.30:
-                regime = "Coherent Transport"
-                proposed_ratio = 0.15
-            elif avg_score < 0.50:
-                regime = "Distributed Deformation"
-                proposed_ratio = 0.40
-            elif avg_score < 0.75:
-                regime = "Boundary Rupture"
-                proposed_ratio = 0.60
-            else:
-                regime = "Structural Novelty"
-                proposed_ratio = 1.00
-
+            # 15. Regimes and Proposed recomputation ratio classified by dynamics
+            avg_score = torch.mean(pressure_score).item() # P_raw
             avg_h = torch.mean(h).item()
             # normalized_pressure is direct average of h (which is bounded in [0, 1])
             normalized_pressure = max(0.0, min(1.0, avg_h))
+
+            # Raw pressure evolution dP
+            if hasattr(self, "prev_avg_pressure") and self.prev_avg_pressure is not None:
+                delta_p = avg_score - self.prev_avg_pressure
+            else:
+                delta_p = 0.0
+            self.prev_avg_pressure = avg_score
+
+            # Graph energy E
+            graph_energy = torch.sum(pressure_score ** 2).item()
+
+            # Entropy evolution dH
+            avg_entropy = torch.mean(entropy).item()
+            if hasattr(self, "prev_avg_entropy") and self.prev_avg_entropy is not None:
+                delta_h = avg_entropy - self.prev_avg_entropy
+            else:
+                delta_h = 0.0
+            self.prev_avg_entropy = avg_entropy
+
+            # Graph Laplacian energy E_L
+            D_diag = torch.sum(A, dim=1) # out-degree row sums
+            D_P = D_diag * pressure_score
+            A_P = torch.matmul(A, pressure_score)
+            L_P = D_P - A_P
+            laplacian_energy = torch.dot(pressure_score, L_P).item()
+            laplacian_energy = max(0.0, laplacian_energy) # clamp to non-negative
+
+            # Classify regime based on dynamical state space
+            avg_curvature = torch.mean(curvature).item()
+            avg_residual = torch.mean(block_residuals).item()
+
+            if avg_score < 0.12 and abs(delta_p) < 0.02 and graph_energy < 1.5:
+                regime = "Static Equilibrium"
+                proposed_ratio = 0.00
+            elif graph_energy > 2.0 and avg_score < 0.25 and abs(delta_p) < 0.05:
+                regime = "Localized Disturbance"
+                proposed_ratio = 0.15
+            elif delta_p > 0.02 and avg_score > 0.12:
+                regime = "Growing Instability"
+                proposed_ratio = 0.40
+            elif abs(delta_h) > 0.1 or avg_curvature > 0.1 or avg_residual > 0.5:
+                regime = "Structural Transition"
+                proposed_ratio = 0.60
+            else:
+                regime = "Collapse"
+                proposed_ratio = 1.00
 
             # 16. Logging request-level and node-level metrics
             topk_proposed_num = max(1, int(total_len * proposed_ratio))
@@ -392,7 +423,8 @@ class LMCBlender:
                 f"[GraphLB Shadow] Request: prompt_tokens={total_len}, "
                 f"regime={regime}, raw_pressure={avg_score:.4f}, "
                 f"normalized_pressure={normalized_pressure:.4f}, proposed_ratio={proposed_ratio:.4f}, "
-                f"overlap={overlap:.4f}, hash={selected_mask_hash}"
+                f"delta_p={delta_p:.4f}, graph_energy={graph_energy:.4f}, delta_h={delta_h:.4f}, "
+                f"laplacian_energy={laplacian_energy:.4f}, overlap={overlap:.4f}, hash={selected_mask_hash}"
             )
 
             out_dir = Path("outputs/graphlb_cacheblend/shadow_logs")
@@ -407,6 +439,10 @@ class LMCBlender:
                 "raw_pressure_score": avg_score,
                 "normalized_pressure_score": normalized_pressure,
                 "proposed_recompute_ratio": proposed_ratio,
+                "raw_pressure_evolution": delta_p,
+                "graph_energy": graph_energy,
+                "entropy_evolution": delta_h,
+                "laplacian_energy": laplacian_energy,
                 "overlap_fraction": overlap,
                 "selected_mask_hash": selected_mask_hash,
             }
@@ -444,6 +480,8 @@ class LMCBlender:
         self.prev_P = None
         self.prev_h = None
         self.prev_z_avg = None
+        self.prev_avg_pressure = None
+        self.prev_avg_entropy = None
         logger.info("GraphLB history reset successfully.")
 
     # NOTE(Jiayi): Exposing this `blend_layer` interface as we might
