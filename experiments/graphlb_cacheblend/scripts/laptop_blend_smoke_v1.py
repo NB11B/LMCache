@@ -106,18 +106,37 @@ def run_generation(
         generated_text = output.outputs[0].text
         metrics = output.metrics
 
-        if (
-            metrics is not None
-            and metrics.first_token_time is not None
-            and metrics.first_scheduled_time is not None
-        ):
-            ttft = metrics.first_token_time - metrics.first_scheduled_time
-        else:
+        ttft = None
+        if metrics is not None:
+            first_token_latency = getattr(metrics, "first_token_latency", None)
+            if first_token_latency is not None and first_token_latency > 0:
+                ttft = first_token_latency
+            else:
+                first_token_time = getattr(
+                    metrics,
+                    "first_token_time",
+                    getattr(metrics, "first_token_ts", None),
+                )
+                first_scheduled_time = getattr(
+                    metrics,
+                    "first_scheduled_time",
+                    getattr(metrics, "scheduled_ts", None),
+                )
+                if first_token_time and first_scheduled_time:
+                    ttft = first_token_time - first_scheduled_time
+        if ttft is None:
             ttft = float("nan")
+
+        import hashlib
+        token_ids = output.outputs[0].token_ids
+        token_ids_str = ",".join(map(str, token_ids))
+        sha256_hash = hashlib.sha256(token_ids_str.encode("utf-8")).hexdigest()
 
         print(f"\n[{label}]")
         print(f"Prompt tokens: {len(prompt_token_ids)}")
         print(f"Generated text: {generated_text!r}")
+        print(f"Generated token IDs: {token_ids}")
+        print(f"Generated token IDs SHA-256: {sha256_hash}")
         print(f"TTFT: {ttft:.6f} seconds")
         print(f"Total generation call: {elapsed:.6f} seconds")
 
@@ -159,6 +178,12 @@ def main() -> None:
     with build_llm() as llm:
         run_generation(llm, warmup_prompt, sampling_params, "WARMUP")
         time.sleep(1)
+        try:
+            from lmcache.v1.compute.blend import LMCBlenderBuilder
+            blender = LMCBlenderBuilder.get("vllm-instance")
+            blender.reset_history()
+        except Exception:
+            pass
         run_generation(llm, original_prompt, sampling_params, "ORIGINAL_ORDER")
         time.sleep(1)
         run_generation(llm, reordered_prompt, sampling_params, "REORDERED_CHUNKS")

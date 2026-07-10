@@ -186,6 +186,11 @@ def run_generation_record(
             if first_token_time and first_scheduled_time:
                 ttft = first_token_time - first_scheduled_time
 
+    import hashlib
+    token_ids = output.outputs[0].token_ids
+    token_ids_str = ",".join(map(str, token_ids))
+    sha256_hash = hashlib.sha256(token_ids_str.encode("utf-8")).hexdigest()
+
     record = {
         "mode": mode,
         "ratio": ratio,
@@ -193,6 +198,8 @@ def run_generation_record(
         "label": label,
         "prompt_tokens": len(prompt_token_ids),
         "generated_output": generated_text,
+        "output_token_ids": token_ids,
+        "output_token_ids_sha256": sha256_hash,
         "ttft_seconds": ttft,
         "total_request_seconds": elapsed,
         "selector_time_seconds": 0.0,
@@ -264,6 +271,13 @@ def main() -> None:
         with llm_context as llm:
             for cycle in range(1, args.cycles + 1):
                 print(f"\n=== BASELINE CYCLE {cycle:02d}/{args.cycles:02d} ===")
+                if args.mode == "cacheblend":
+                    try:
+                        from pathlib import Path
+                        Path("/tmp/graphlb_reset_trigger").touch()
+                        print("Triggered GraphLB history reset.")
+                    except Exception as e:
+                        print(f"Warning: could not reset GraphLB history: {e}")
                 for label, prompt_token_ids in prompts:
                     run_generation_record(
                         llm,
