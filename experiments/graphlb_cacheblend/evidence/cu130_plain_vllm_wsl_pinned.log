@@ -1,0 +1,56 @@
+INFO 07-10 11:05:06 [api_utils.py:273] non-default args: {'max_model_len': 1024, 'gpu_memory_utilization': 0.5, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'HuggingFaceTB/SmolLM2-360M-Instruct'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO 07-10 11:05:07 [model.py:598] Resolved architecture: LlamaForCausalLM
+INFO 07-10 11:05:07 [model.py:1725] Using max model len 1024
+INFO 07-10 11:05:07 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 07-10 11:05:07 [vllm.py:1006] Asynchronous scheduling is enabled.
+WARNING 07-10 11:05:07 [vllm.py:1062] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 07-10 11:05:07 [vllm.py:1110] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 07-10 11:05:07 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+INFO 07-10 11:05:07 [vllm.py:1288] Cudagraph is disabled under eager mode
+INFO 07-10 11:05:07 [compilation.py:310] Enabled custom fusions: norm_quant, act_quant
+WARNING 07-10 11:05:08 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: WSL is detected and NVML is not compatible with fork
+(EngineCore pid=38527) INFO 07-10 11:05:12 [core.py:114] Initializing a V1 LLM engine (v0.24.0) with config: model='HuggingFaceTB/SmolLM2-360M-Instruct', speculative_config=None, tokenizer='HuggingFaceTB/SmolLM2-360M-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1024, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_verbose=False), seed=0, served_model_name=HuggingFaceTB/SmolLM2-360M-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=38527) INFO 07-10 11:05:13 [parallel_state.py:1588] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.24.25.214:40793 backend=nccl
+(EngineCore pid=38527) INFO 07-10 11:05:13 [parallel_state.py:1923] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=38527) INFO 07-10 11:05:13 [gpu_worker.py:331] Using V2 Model Runner
+(EngineCore pid=38527) INFO 07-10 11:05:14 [model_runner.py:281] Loading model from scratch...
+(EngineCore pid=38527) INFO 07-10 11:05:15 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=38527) INFO 07-10 11:05:15 [flash_attn.py:670] Using FlashAttention version 2
+(EngineCore pid=38527) INFO 07-10 11:05:27 [weight_utils.py:530] Time spent downloading weights for HuggingFaceTB/SmolLM2-360M-Instruct: 11.270378 seconds
+(EngineCore pid=38527) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=38527) INFO 07-10 11:05:27 [weight_utils.py:574] No model.safetensors.index.json found in remote.
+(EngineCore pid=38527) INFO 07-10 11:05:27 [weight_utils.py:849] Filesystem type for checkpoints: EXT4. Checkpoint size: 0.67 GiB. Available RAM: 21.15 GiB.
+(EngineCore pid=38527) INFO 07-10 11:05:27 [weight_utils.py:872] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=38527) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=38527) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.39it/s]
+(EngineCore pid=38527) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.39it/s]
+(EngineCore pid=38527) 
+(EngineCore pid=38527) INFO 07-10 11:05:27 [default_loader.py:430] Loading weights took 0.43 seconds
+(EngineCore pid=38527) INFO 07-10 11:05:28 [model_runner.py:302] Model loading took 0.67 GiB and 14.261431 seconds
+(EngineCore pid=38527) INFO 07-10 11:05:28 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=38527) INFO 07-10 11:05:32 [gpu_worker.py:508] Available KV cache memory: 3.09 GiB
+(EngineCore pid=38527) INFO 07-10 11:05:32 [kv_cache_utils.py:2146] GPU KV cache size: 80,960 tokens
+(EngineCore pid=38527) INFO 07-10 11:05:32 [kv_cache_utils.py:2147] Maximum concurrency for 1,024 tokens per request: 79.06x
+(EngineCore pid=38527) INFO 07-10 11:05:33 [deep_gemm.py:175] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=38527) INFO 07-10 11:05:33 [deep_gemm.py:202] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=38527) 2026-07-10 11:05:33,348 - INFO - autotuner.py:622 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=38527) 2026-07-10 11:06:02,652 - INFO - autotuner.py:641 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=38527) INFO 07-10 11:07:44 [jit_monitor.py:60] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(EngineCore pid=38527) INFO 07-10 11:07:44 [core.py:344] init engine (profile, create kv cache, warmup model) took 136.57 s
+(EngineCore pid=38527) INFO 07-10 11:07:45 [vllm.py:1006] Asynchronous scheduling is enabled.
+(EngineCore pid=38527) WARNING 07-10 11:07:45 [vllm.py:1062] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=38527) WARNING 07-10 11:07:45 [vllm.py:1110] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=38527) INFO 07-10 11:07:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(EngineCore pid=38527) INFO 07-10 11:07:45 [vllm.py:1288] Cudagraph is disabled under eager mode
+(EngineCore pid=38527) INFO 07-10 11:07:45 [compilation.py:310] Enabled custom fusions: norm_quant, act_quant
+Rendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 91.42it/s]
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.32it/s, est. speed input: 18.57 toks/s, output: 71.98 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.32it/s, est. speed input: 18.57 toks/s, output: 71.98 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.32it/s, est. speed input: 18.57 toks/s, output: 71.98 toks/s]
+(EngineCore pid=38527) INFO 07-10 11:07:46 [core.py:1214] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=38527) INFO 07-10 11:07:46 [core.py:1333] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=38527) INFO 07-10 11:07:46 [core.py:1364] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=38527) INFO 07-10 11:07:46 [core.py:1227] [shutdown] EngineCore: exiting busy loop
+
+
+KV caching is a technique used to cache frequently accessed data in a database, allowing for faster retrieval and reducing the load on the database.
+Plain vLLM V2 smoke test: PASSED

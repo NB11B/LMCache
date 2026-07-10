@@ -1,0 +1,10 @@
+[32;20m[2026-07-10 11:04:55,119] LMCache INFO:[0m torch_dev=<module 'torch.cuda' from '/home/natebnateb/work/lmcache-graphlb/LMCache-cu130/.venv-cu130/lib/python3.12/site-packages/torch/cuda/__init__.py'>, torch_device_type=cuda [3m(__init__.py:208:lmcache.v1.platform)[0m
+[32;20m[2026-07-10 11:04:55,876] LMCache INFO:[0m Using backend: lmcache.c_ops [3m(__init__.py:198:lmcache.v1.platform)[0m
+Torch: 2.11.0+cu130
+Torch CUDA: 13.0
+vLLM: 0.24.0
+vLLM package: /home/natebnateb/work/lmcache-graphlb/LMCache-cu130/.venv-cu130/lib/python3.12/site-packages/vllm/__init__.py
+LMCache: 0.5.2.dev35
+LMCache package: /home/natebnateb/work/lmcache-graphlb/LMCache-cu130/lmcache/__init__.py
+GPU: NVIDIA GeForce RTX 5070 Laptop GPU
+LMCache C extensions: OK

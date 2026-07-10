@@ -1,0 +1,7 @@
+PyTorch: 2.11.0+cu130
+CUDA runtime: 13.0
+CUDA available: True
+GPU: NVIDIA GeForce RTX 5070 Laptop GPU
+is_uva_available: True
+CPU pinned: True
+UVA view: cuda:0 torch.Size([16]) torch.int64

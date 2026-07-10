@@ -104,7 +104,8 @@ def run_generation(
         metrics = output.metrics
 
         if (
-            metrics.first_token_time is not None
+            metrics is not None
+            and metrics.first_token_time is not None
             and metrics.first_scheduled_time is not None
         ):
             ttft = metrics.first_token_time - metrics.first_scheduled_time

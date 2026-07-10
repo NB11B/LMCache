@@ -1,6 +1,8 @@
 # WSL Runtime Incompatibility
 
-This laptop's WSL2 environment is valid for GraphLB and LMCache development, but it is not a valid host for vLLM/LMCache serving benchmarks on this stack.
+This note describes the CUDA 12.9 WSL failure. It does not apply to the separate CUDA 13 worktree documented in `WSL_CU130_RUNTIME.md`.
+
+The laptop's CUDA 12.9 WSL2 environment is valid for GraphLB and LMCache development, but it is not a valid host for vLLM/LMCache serving benchmarks on that stack.
 
 ## Affected stack
 
