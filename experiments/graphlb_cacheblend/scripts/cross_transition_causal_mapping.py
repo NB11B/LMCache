@@ -20,7 +20,7 @@ from causal_leverage_mapping import (
     POLICY_NAME,
     error_mass,
     launch_worker,
-    quality_metrics,
+    quality_metrics as base_quality_metrics,
     read_jsonl,
     target_graphlb_records,
     write_json,
@@ -98,12 +98,73 @@ def bootstrap_mean_ci(
     }
 
 
+def downstream_quality(
+    result: dict[str, Any],
+    teacher: dict[str, Any],
+) -> dict[str, Any]:
+    quality = base_quality_metrics(result, teacher)
+    token_ids = list(result["output_token_ids"])
+    teacher_token_ids = list(teacher["output_token_ids"])
+    denominator = max(len(token_ids), len(teacher_token_ids), 1)
+    quality.update(
+        {
+            "normalized_edit_similarity": 1.0
+            - quality["edit_distance"] / denominator,
+            "output_token_ids": token_ids,
+            "output_token_count": len(token_ids),
+            "output_text": result["generated_output"],
+            "output_character_count": len(result["generated_output"]),
+            "teacher_token_count": len(teacher_token_ids),
+            "teacher_character_count": len(teacher["generated_output"]),
+            "teacher_output_token_ids": teacher_token_ids,
+            "teacher_output_token_ids_sha256": teacher[
+                "output_token_ids_sha256"
+            ],
+            "teacher_output_text": teacher["generated_output"],
+        }
+    )
+    return quality
+
+
+def intact_validity(
+    intact_quality: dict[str, Any],
+    teacher: dict[str, Any],
+    epsilon: float,
+) -> dict[str, Any]:
+    teacher_nonempty = bool(
+        teacher["output_token_ids"] and teacher["generated_output"].strip()
+    )
+    intact_nonempty = bool(
+        intact_quality["output_token_ids"]
+        and intact_quality["output_text"].strip()
+    )
+    if not intact_nonempty:
+        category = "degenerate_baseline"
+    elif (
+        intact_quality["jaccard"] <= epsilon
+        and intact_quality["normalized_edit_similarity"] <= epsilon
+    ):
+        category = "floor_limited_baseline"
+    else:
+        category = "valid_causal_baseline"
+    return {
+        "category": category,
+        "teacher_nonempty": teacher_nonempty,
+        "intact_nonempty": intact_nonempty,
+        "intact_jaccard": intact_quality["jaccard"],
+        "intact_edit_similarity": intact_quality[
+            "normalized_edit_similarity"
+        ],
+    }
+
+
 def predictor_correlations(
     records: list[dict[str, Any]],
+    target_key: str,
 ) -> dict[str, dict[str, float | None]]:
     if not records:
         return {}
-    targets = [record["delta_q_jaccard"] for record in records]
+    targets = [record[target_key] for record in records]
     predictors = {
         "teacher_error": [record["teacher_error"] for record in records],
         "residual_rank": [record["residual_rank"] for record in records],
@@ -174,6 +235,33 @@ def structural_fields(node: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def ranking_context(
+    nodes: list[dict[str, Any]],
+    selected: set[int],
+) -> dict[int, dict[str, Any]]:
+    ordered = sorted(
+        nodes,
+        key=lambda node: (-float(node["graphlb_score"]), int(node["block_index"])),
+    )
+    cutoff = min(
+        float(node["graphlb_score"])
+        for node in nodes
+        if int(node["block_index"]) in selected
+    )
+    context = {}
+    for rank, node in enumerate(ordered, start=1):
+        index = int(node["block_index"])
+        context[index] = {
+            "graphlb_rank": rank,
+            "selection_cutoff_score": cutoff,
+            "distance_below_cutoff": cutoff
+            - float(node["graphlb_score"]),
+            "left_neighbor_selected": index - 1 in selected,
+            "right_neighbor_selected": index + 1 in selected,
+        }
+    return context
+
+
 def sample_omitted_blocks(
     nodes: list[dict[str, Any]],
     selected: set[int],
@@ -214,20 +302,36 @@ def sample_omitted_blocks(
     }
 
 
-def classify_remove(delta_q: float, threshold: float) -> str:
-    if delta_q > threshold:
+def classify_remove(delta_q_edit: float, epsilon: float) -> str:
+    if delta_q_edit > epsilon:
         return "essential_selected"
-    if abs(delta_q) <= threshold:
+    if abs(delta_q_edit) <= epsilon:
         return "redundant_selected"
     return "harmful_selected"
 
 
-def classify_add(delta_q: float, threshold: float) -> str:
-    if delta_q > threshold:
+def classify_add(delta_q_edit: float, epsilon: float) -> str:
+    if delta_q_edit > epsilon:
         return "missed_critical"
-    if abs(delta_q) <= threshold:
+    if abs(delta_q_edit) <= epsilon:
         return "correctly_omitted"
     return "harmful_addition"
+
+
+def causal_confirmation(
+    delta_edit: float,
+    delta_jaccard: float,
+    epsilon: float,
+) -> str:
+    if delta_edit < -epsilon or delta_jaccard < -epsilon:
+        return "harmful"
+    if delta_edit > epsilon and delta_jaccard > epsilon:
+        return "strong_beneficial"
+    if delta_edit > epsilon and abs(delta_jaccard) <= epsilon:
+        return "lexical_recovery"
+    if delta_jaccard > epsilon:
+        return "token_overlap_recovery"
+    return "neutral"
 
 
 def validate_intact_runs(
@@ -260,6 +364,9 @@ def write_transition_report(
         f"- Precondition: `{summary['precondition_labels']}`",
         f"- Target: `{summary['target_label']}`",
         f"- Intact Jaccard: `{summary['intact_quality']['jaccard']:.4f}`",
+        f"- Intact edit similarity: `{summary['intact_quality']['normalized_edit_similarity']:.4f}`",
+        f"- Baseline validity: `{summary['intact_validity']['category']}`",
+        f"- Leave-one-out applicable: `{summary['leave_one_out_applicable']}`",
         f"- Selected blocks tested: `{len(summary['selected_blocks_tested'])}` / `{len(summary['selected_blocks'])}`",
         f"- Omitted blocks tested: `{len(summary['omitted_blocks_tested'])}`",
         f"- Partial protocol gate: `{summary['is_partial']}`",
@@ -270,15 +377,22 @@ def write_transition_report(
         "",
         "## Leave One Out",
         "",
-        "| Block | Class | Delta Q- | Error | R rank | rho rank | Score | Span | Boundary dist |",
-        "| ---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: |",
+        "| Block | Class | Confirmation | Delta J- | Delta E- | Error | R rank | rho rank | Score | Rank | Below cutoff | Span | Boundary dist |",
+        "| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |",
     ]
-    for record in sorted(removals, key=lambda item: item["delta_q_jaccard"], reverse=True):
+    for record in sorted(
+        removals,
+        key=lambda item: item["delta_q_edit"],
+        reverse=True,
+    ):
         lines.append(
             f"| {record['block_index']} | {record['causal_class']} | "
+            f"{record['causal_confirmation']} | "
             f"{record['delta_q_jaccard']:+.4f} | "
+            f"{record['delta_q_edit']:+.4f} | "
             f"{record['teacher_error']:.5g} | {record['residual_rank']:.4f} | "
             f"{record['coherence_rank']:.4f} | {record['graphlb_score']:.4f} | "
+            f"{record['graphlb_rank']} | {record['distance_below_cutoff']:+.4f} | "
             f"{record['token_span']} | {record['boundary_distance_tokens']} |"
         )
     lines.extend(
@@ -286,35 +400,48 @@ def write_transition_report(
             "",
             "## Add One In",
             "",
-            "| Block | Class | Delta Q+ | Samples | Error | R rank | rho rank | Score | Span | Boundary dist |",
-            "| ---: | :--- | ---: | :--- | ---: | ---: | ---: | ---: | :--- | ---: |",
+            "| Block | Class | Confirmation | Delta J+ | Delta E+ | Samples | Error | R rank | rho rank | Score | Rank | Below cutoff | Span | Boundary dist |",
+            "| ---: | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |",
         ]
     )
-    for record in sorted(additions, key=lambda item: item["delta_q_jaccard"], reverse=True):
+    for record in sorted(
+        additions,
+        key=lambda item: item["delta_q_edit"],
+        reverse=True,
+    ):
         lines.append(
             f"| {record['block_index']} | {record['causal_class']} | "
+            f"{record['causal_confirmation']} | "
             f"{record['delta_q_jaccard']:+.4f} | "
+            f"{record['delta_q_edit']:+.4f} | "
             f"{','.join(record['sampling_sources'])} | "
             f"{record['teacher_error']:.5g} | {record['residual_rank']:.4f} | "
             f"{record['coherence_rank']:.4f} | {record['graphlb_score']:.4f} | "
+            f"{record['graphlb_rank']} | {record['distance_below_cutoff']:+.4f} | "
             f"{record['token_span']} | {record['boundary_distance_tokens']} |"
         )
-    lines.extend(["", "## Spearman Correlations with Delta Q-", ""])
-    lines.extend(
-        [
-            "| Predictor | n | Spearman | p-value |",
-            "| :--- | ---: | ---: | ---: |",
-        ]
-    )
-    for name, values in summary["remove_correlations"].items():
-        correlation = values["spearman"]
-        if correlation is None:
-            lines.append(f"| {name} | {values['n']} | N/A | N/A |")
-        else:
-            lines.append(
-                f"| {name} | {values['n']} | {correlation:+.4f} | "
-                f"{values['spearman_p']:.4f} |"
-            )
+    for title, key in (
+        ("Spearman Correlations with Delta J-", "remove_jaccard_correlations"),
+        ("Spearman Correlations with Delta E-", "remove_edit_correlations"),
+    ):
+        lines.extend(
+            [
+                "",
+                f"## {title}",
+                "",
+                "| Predictor | n | Spearman | p-value |",
+                "| :--- | ---: | ---: | ---: |",
+            ]
+        )
+        for name, values in summary[key].items():
+            correlation = values["spearman"]
+            if correlation is None:
+                lines.append(f"| {name} | {values['n']} | N/A | N/A |")
+            else:
+                lines.append(
+                    f"| {name} | {values['n']} | {correlation:+.4f} | "
+                    f"{values['spearman_p']:.4f} |"
+                )
     (directory / "report.md").write_text(
         "\n".join(lines) + "\n",
         encoding="utf-8",
@@ -351,10 +478,18 @@ def run_transition(
     nodes = intact_nodes[0]
     node_by_index = {int(node["block_index"]): node for node in nodes}
     selected = set(request["frozen_selected_block_indices"])
-    intact_quality = quality_metrics(intact, teacher)
+    intact_quality = downstream_quality(intact, teacher)
     intact_error_mass = error_mass(nodes, selected)
+    rank_context = ranking_context(nodes, selected)
+    baseline_validity = intact_validity(
+        intact_quality,
+        teacher,
+        args.epsilon,
+    )
 
     selected_to_test = sorted(selected)
+    if baseline_validity["category"] == "degenerate_baseline":
+        selected_to_test = []
     if args.max_leave:
         selected_to_test = selected_to_test[: args.max_leave]
     removals = []
@@ -378,20 +513,31 @@ def run_transition(
                 f"Remove intervention for block {block_index} changed "
                 "more than the requested selection"
             )
-        quality = quality_metrics(result, teacher)
-        delta_q = intact_quality["jaccard"] - quality["jaccard"]
+        quality = downstream_quality(result, teacher)
+        delta_jaccard = intact_quality["jaccard"] - quality["jaccard"]
+        delta_edit = (
+            intact_quality["normalized_edit_similarity"]
+            - quality["normalized_edit_similarity"]
+        )
         record = {
             "transition_type": transition.name,
             "operation": "remove",
             "block_index": block_index,
-            "delta_q_jaccard": delta_q,
-            "causal_class": classify_remove(delta_q, args.threshold),
+            "delta_q_jaccard": delta_jaccard,
+            "delta_q_edit": delta_edit,
+            "causal_class": classify_remove(delta_edit, args.epsilon),
+            "causal_confirmation": causal_confirmation(
+                delta_edit,
+                delta_jaccard,
+                args.epsilon,
+            ),
             "intact_quality": intact_quality,
             "intervention_quality": quality,
             "intact_error_mass": intact_error_mass,
             "intervention_error_mass": error_mass(nodes, actual),
         }
         record.update(structural_fields(node_by_index[block_index]))
+        record.update(rank_context[block_index])
         removals.append(record)
 
     sample_sources = sample_omitted_blocks(
@@ -424,21 +570,32 @@ def run_transition(
                 f"Add intervention for block {block_index} changed "
                 "more than the requested selection"
             )
-        quality = quality_metrics(result, teacher)
-        delta_q = quality["jaccard"] - intact_quality["jaccard"]
+        quality = downstream_quality(result, teacher)
+        delta_jaccard = quality["jaccard"] - intact_quality["jaccard"]
+        delta_edit = (
+            quality["normalized_edit_similarity"]
+            - intact_quality["normalized_edit_similarity"]
+        )
         record = {
             "transition_type": transition.name,
             "operation": "add",
             "block_index": block_index,
             "sampling_sources": sample_sources[block_index],
-            "delta_q_jaccard": delta_q,
-            "causal_class": classify_add(delta_q, args.threshold),
+            "delta_q_jaccard": delta_jaccard,
+            "delta_q_edit": delta_edit,
+            "causal_class": classify_add(delta_edit, args.epsilon),
+            "causal_confirmation": causal_confirmation(
+                delta_edit,
+                delta_jaccard,
+                args.epsilon,
+            ),
             "intact_quality": intact_quality,
             "intervention_quality": quality,
             "intact_error_mass": intact_error_mass,
             "intervention_error_mass": error_mass(nodes, actual),
         }
         record.update(structural_fields(node_by_index[block_index]))
+        record.update(rank_context[block_index])
         additions.append(record)
 
     class_counts = {
@@ -464,26 +621,51 @@ def run_transition(
         "budget": args.budget,
         "layer_id": args.layer_id,
         "model": MODEL_NAME,
-        "threshold": args.threshold,
+        "epsilon": args.epsilon,
         "selected_blocks": sorted(selected),
         "sampled_omitted_blocks": sampled_blocks,
         "selected_blocks_tested": selected_to_test,
         "omitted_blocks_tested": sampled_blocks,
         "selected_test_coverage": len(selected_to_test) / len(selected),
+        "leave_one_out_applicable": baseline_validity["category"]
+        != "degenerate_baseline",
         "is_partial": bool(args.max_leave or args.max_add),
         "intact_quality": intact_quality,
+        "intact_validity": baseline_validity,
         "intact_error_mass": intact_error_mass,
         "class_counts": class_counts,
-        "remove_delta_q_ci": bootstrap_mean_ci(
+        "remove_delta_q_jaccard_ci": bootstrap_mean_ci(
             [record["delta_q_jaccard"] for record in removals],
             args.seed,
         ),
-        "add_delta_q_ci": bootstrap_mean_ci(
-            [record["delta_q_jaccard"] for record in additions],
+        "remove_delta_q_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in removals],
             args.seed + 1,
         ),
-        "remove_correlations": predictor_correlations(removals),
-        "add_correlations": predictor_correlations(additions),
+        "add_delta_q_jaccard_ci": bootstrap_mean_ci(
+            [record["delta_q_jaccard"] for record in additions],
+            args.seed + 2,
+        ),
+        "add_delta_q_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in additions],
+            args.seed + 3,
+        ),
+        "remove_jaccard_correlations": predictor_correlations(
+            removals,
+            "delta_q_jaccard",
+        ),
+        "remove_edit_correlations": predictor_correlations(
+            removals,
+            "delta_q_edit",
+        ),
+        "add_jaccard_correlations": predictor_correlations(
+            additions,
+            "delta_q_jaccard",
+        ),
+        "add_edit_correlations": predictor_correlations(
+            additions,
+            "delta_q_edit",
+        ),
     }
     write_json(directory / "summary.json", summary)
     for filename, records in (
@@ -509,14 +691,16 @@ def write_pooled_report(
         f"- Budget: `{summary['budget']}`",
         f"- Transitions completed: `{summary['transitions_completed']}`",
         "",
-        "| Transition | Intact Jaccard | LOO tested | Add tested | Essential | Redundant | Missed | Correctly omitted |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Transition | Validity | Intact Jaccard | Intact edit | LOO tested | Add tested | Essential | Redundant | Missed | Correctly omitted |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for transition in summary["transition_summaries"]:
         counts = transition["class_counts"]
         lines.append(
             f"| {transition['transition_type']} | "
+            f"{transition['intact_validity']['category']} | "
             f"{transition['intact_quality']['jaccard']:.4f} | "
+            f"{transition['intact_quality']['normalized_edit_similarity']:.4f} | "
             f"{len(transition['selected_blocks_tested'])} | "
             f"{len(transition['omitted_blocks_tested'])} | "
             f"{counts['essential_selected']} | "
@@ -525,8 +709,10 @@ def write_pooled_report(
             f"{counts['correctly_omitted']} |"
         )
     for title, key in (
-        ("Pooled Leave-One-Out Correlations", "pooled_remove_correlations"),
-        ("Pooled Add-One-In Correlations", "pooled_add_correlations"),
+        ("Pooled Leave-One-Out Jaccard Correlations", "pooled_remove_jaccard_correlations"),
+        ("Pooled Leave-One-Out Edit Correlations", "pooled_remove_edit_correlations"),
+        ("Pooled Add-One-In Jaccard Correlations", "pooled_add_jaccard_correlations"),
+        ("Pooled Add-One-In Edit Correlations", "pooled_add_edit_correlations"),
     ):
         lines.extend(
             [
@@ -599,7 +785,13 @@ def aggregate_existing(args: argparse.Namespace) -> None:
             if summary["selected_blocks"]
             else 0.0
         )
-        summary["is_partial"] = (
+        leave_applicable = summary.get(
+            "leave_one_out_applicable",
+            summary.get("intact_validity", {}).get("category")
+            != "degenerate_baseline",
+        )
+        summary["leave_one_out_applicable"] = leave_applicable
+        summary["is_partial"] = leave_applicable and (
             len(removals) < len(summary["selected_blocks"])
         )
         transition_summaries.append(summary)
@@ -612,24 +804,42 @@ def aggregate_existing(args: argparse.Namespace) -> None:
         "budget": args.budget,
         "layer_id": args.layer_id,
         "model": MODEL_NAME,
-        "threshold": args.threshold,
+        "epsilon": args.epsilon,
         "transitions_completed": [
             summary["transition_type"] for summary in transition_summaries
         ],
         "transition_summaries": transition_summaries,
-        "pooled_remove_ci": bootstrap_mean_ci(
+        "pooled_remove_jaccard_ci": bootstrap_mean_ci(
             [record["delta_q_jaccard"] for record in pooled_removals],
             args.seed,
         ),
-        "pooled_add_ci": bootstrap_mean_ci(
-            [record["delta_q_jaccard"] for record in pooled_additions],
+        "pooled_remove_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in pooled_removals],
             args.seed + 1,
         ),
-        "pooled_remove_correlations": predictor_correlations(
-            pooled_removals
+        "pooled_add_jaccard_ci": bootstrap_mean_ci(
+            [record["delta_q_jaccard"] for record in pooled_additions],
+            args.seed + 2,
         ),
-        "pooled_add_correlations": predictor_correlations(
-            pooled_additions
+        "pooled_add_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in pooled_additions],
+            args.seed + 3,
+        ),
+        "pooled_remove_jaccard_correlations": predictor_correlations(
+            pooled_removals,
+            "delta_q_jaccard",
+        ),
+        "pooled_remove_edit_correlations": predictor_correlations(
+            pooled_removals,
+            "delta_q_edit",
+        ),
+        "pooled_add_jaccard_correlations": predictor_correlations(
+            pooled_additions,
+            "delta_q_jaccard",
+        ),
+        "pooled_add_edit_correlations": predictor_correlations(
+            pooled_additions,
+            "delta_q_edit",
         ),
         "source_roots": [str(root) for root in roots],
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -657,7 +867,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=173)
     parser.add_argument("--intact-repeats", type=int, default=2)
     parser.add_argument("--omitted-per-strategy", type=int, default=5)
-    parser.add_argument("--threshold", type=float, default=0.05)
+    parser.add_argument("--epsilon", type=float, default=1e-6)
     parser.add_argument("--max-leave", type=int, default=0)
     parser.add_argument("--max-add", type=int, default=0)
     args = parser.parse_args()
@@ -707,22 +917,40 @@ def main() -> None:
         "budget": args.budget,
         "layer_id": args.layer_id,
         "model": MODEL_NAME,
-        "threshold": args.threshold,
+        "epsilon": args.epsilon,
         "transitions_completed": [item.name for item in transitions],
         "transition_summaries": transition_summaries,
-        "pooled_remove_ci": bootstrap_mean_ci(
+        "pooled_remove_jaccard_ci": bootstrap_mean_ci(
             [record["delta_q_jaccard"] for record in pooled_removals],
             args.seed,
         ),
-        "pooled_add_ci": bootstrap_mean_ci(
-            [record["delta_q_jaccard"] for record in pooled_additions],
+        "pooled_remove_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in pooled_removals],
             args.seed + 1,
         ),
-        "pooled_remove_correlations": predictor_correlations(
-            pooled_removals
+        "pooled_add_jaccard_ci": bootstrap_mean_ci(
+            [record["delta_q_jaccard"] for record in pooled_additions],
+            args.seed + 2,
         ),
-        "pooled_add_correlations": predictor_correlations(
-            pooled_additions
+        "pooled_add_edit_ci": bootstrap_mean_ci(
+            [record["delta_q_edit"] for record in pooled_additions],
+            args.seed + 3,
+        ),
+        "pooled_remove_jaccard_correlations": predictor_correlations(
+            pooled_removals,
+            "delta_q_jaccard",
+        ),
+        "pooled_remove_edit_correlations": predictor_correlations(
+            pooled_removals,
+            "delta_q_edit",
+        ),
+        "pooled_add_jaccard_correlations": predictor_correlations(
+            pooled_additions,
+            "delta_q_jaccard",
+        ),
+        "pooled_add_edit_correlations": predictor_correlations(
+            pooled_additions,
+            "delta_q_edit",
         ),
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
