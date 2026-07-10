@@ -118,8 +118,13 @@ class LMCBlender:
             top_indices = torch.topk(diff_k, k=topk_num).indices
             top_indices, _ = torch.sort(top_indices)
 
-            # Call GraphLB Shadow Mode computation
-            self._run_graphlb_shadow(q, k, v, old_k, old_v, residual, layer_id, top_indices)
+            # Call GraphLB Shadow / Active Mode computation
+            graphlb_top_indices = self._run_graphlb_shadow(q, k, v, old_k, old_v, residual, layer_id, top_indices)
+
+            if os.environ.get("USE_GRAPHLB", "0") == "1" and graphlb_top_indices is not None:
+                top_indices = graphlb_top_indices
+                topk_num = len(top_indices)
+                logger.info(f"[GraphLB Active] Overwrote selection with {topk_num} tokens (ratio={topk_num/total_len:.4f})")
 
             k, v = k[top_indices], v[top_indices]
             q = q[top_indices]
@@ -236,6 +241,14 @@ class LMCBlender:
             residuals = z_blocks - proj_z
             residual_norms = torch.sum(residuals ** 2, dim=-1) # [B, 8]
             block_residuals = torch.nan_to_num(torch.mean(residual_norms, dim=-1), nan=0.0) # [B]
+
+            # Compute actual teacher key-value error per block (L2 error)
+            token_errors = torch.sum(delta_x ** 2, dim=-1) # [total_len]
+            if pad_len > 0:
+                errors_padded = torch.cat([token_errors, torch.zeros(pad_len, device=token_errors.device)], dim=0)
+            else:
+                errors_padded = token_errors
+            block_errors = torch.nan_to_num(torch.mean(errors_padded.view(B, 8), dim=-1), nan=0.0) # [B]
 
             # 8. Compute curvature
             if self.prev_P is not None and self.prev_P.shape[0] == P.shape[0]:
@@ -391,24 +404,84 @@ class LMCBlender:
 
             if avg_score < 0.12 and abs(delta_p) < 0.02 and graph_energy < 1.5:
                 regime = "Static Equilibrium"
-                proposed_ratio = 0.00
+                B_min, B_max = 0.02, 0.08
             elif graph_energy > 2.0 and avg_score < 0.25 and abs(delta_p) < 0.05:
                 regime = "Localized Disturbance"
-                proposed_ratio = 0.15
+                B_min, B_max = 0.08, 0.25
             elif delta_p > 0.02 and avg_score > 0.12:
                 regime = "Growing Instability"
-                proposed_ratio = 0.40
+                B_min, B_max = 0.25, 0.50
             elif abs(delta_h) > 0.1 or avg_curvature > 0.1 or avg_residual > 0.5:
                 regime = "Structural Transition"
-                proposed_ratio = 0.60
+                B_min, B_max = 0.50, 0.75
             else:
                 regime = "Collapse"
-                proposed_ratio = 1.00
+                B_min, B_max = 0.75, 1.00
+
+            # Global Controller Sigmoid-based Budget using baseline-relative dynamics
+            # Equilibrium baselines: P0 = 0.085, E0 = 0.88, EL0 = 0.06
+            P_tilde = avg_score - 0.085
+            E_tilde = graph_energy - 0.88
+            EL_tilde = laplacian_energy - 0.06
+
+            b_logit = (
+                4.0 * P_tilde +
+                2.0 * delta_p +
+                0.5 * E_tilde +
+                1.0 * delta_h +
+                5.0 * EL_tilde
+            )
+            sigmoid_val = 1.0 / (1.0 + math.exp(-b_logit))
+            B_budget = B_min + (B_max - B_min) * sigmoid_val
+
+            # Allow fixed-budget override for controlled experiments
+            fixed_budget_str = os.environ.get("GRAPHLB_FIXED_BUDGET", "")
+            if fixed_budget_str:
+                try:
+                    B_budget = float(fixed_budget_str)
+                except ValueError:
+                    pass
+
+            proposed_ratio = B_budget
+
+            # Helper for robust per-request percentile normalization
+            def percentile_rank(x):
+                if x.shape[0] <= 1:
+                    return torch.zeros_like(x)
+                ranks = torch.argsort(torch.argsort(x)).to(torch.float32)
+                return ranks / (x.shape[0] - 1)
+
+            # Local Controller ranking score using percentile ranks and empirical signs
+            rho_hat = percentile_rank(coherence)
+            R_hat = percentile_rank(block_residuals)
+
+            L_blocks = (
+                0.45 * rho_hat +
+                0.35 * R_hat
+            )
+
+            # Get alpha for blending CacheBlend and GraphLB rankings (default: 0.0, i.e. pure GraphLB)
+            alpha_str = os.environ.get("GRAPHLB_ALPHA", "0.0")
+            try:
+                alpha = float(alpha_str)
+            except ValueError:
+                alpha = 0.0
+
+            # Blended block ranking score
+            L_blended = alpha * block_residuals + (1.0 - alpha) * L_blocks
+
+            # Select top blocks by ranking score
+            k_blocks = max(1, int(B * B_budget))
+            k_blocks = min(k_blocks, B)
+            top_block_indices = torch.topk(L_blended, k=k_blocks).indices
+            
+            # Map block indices to token indices
+            top_token_indices = (top_block_indices.unsqueeze(-1) * 8 + torch.arange(8, device=top_block_indices.device)).view(-1)
+            top_token_indices = top_token_indices[top_token_indices < total_len]
+            top_token_indices, _ = torch.sort(top_token_indices)
 
             # 16. Logging request-level and node-level metrics
-            topk_proposed_num = max(1, int(total_len * proposed_ratio))
-            proposed_top_indices = torch.topk(block_residuals.repeat_interleave(8)[:total_len], k=topk_proposed_num).indices
-            proposed_set = set(proposed_top_indices.tolist())
+            proposed_set = set(top_token_indices.tolist())
             original_set = set(original_top_indices.tolist())
             overlap = len(proposed_set.intersection(original_set)) / len(original_set) if original_set else 1.0
 
@@ -417,7 +490,11 @@ class LMCBlender:
             self.prev_h = h.detach()
             self.prev_z_avg = z_avg.detach()
 
-            selected_mask_hash = hash(tuple(original_top_indices.tolist()))
+            # The actually used selected mask hash and overlap fraction
+            if os.environ.get("USE_GRAPHLB", "0") == "1":
+                selected_mask_hash = hash(tuple(top_token_indices.tolist()))
+            else:
+                selected_mask_hash = hash(tuple(original_top_indices.tolist()))
 
             logger.info(
                 f"[GraphLB Shadow] Request: prompt_tokens={total_len}, "
@@ -451,12 +528,13 @@ class LMCBlender:
 
             node_log_path = out_dir / "shadow_node_log.jsonl"
             node_records = []
+            req_timestamp = req_record["timestamp"]
             for b in range(B):
                 b_start = b * 8
                 b_end = min(total_len, (b + 1) * 8)
                 tokens_in_block = tokens_list[b_start:b_end]
                 node_rec = {
-                    "timestamp": time.time(),
+                    "timestamp": req_timestamp,
                     "layer_id": layer_id,
                     "block_index": b,
                     "residual": block_residuals[b].item(),
@@ -465,6 +543,7 @@ class LMCBlender:
                     "entropy": entropy[b].item(),
                     "recursive_pressure": h[b].item(),
                     "pressure_score": pressure_score[b].item(),
+                    "block_error": block_errors[b].item(),
                     "tokens": tokens_in_block,
                 }
                 node_records.append(node_rec)
@@ -472,6 +551,8 @@ class LMCBlender:
             with node_log_path.open("a", encoding="utf-8") as f:
                 for rec in node_records:
                     f.write(json.dumps(rec) + "\n")
+
+            return top_token_indices
 
         except Exception as e:
             logger.exception("Error in GraphLB Shadow Mode computation")
