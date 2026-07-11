@@ -372,8 +372,10 @@ def write_transition_report(
         f"- Partial protocol gate: `{summary['is_partial']}`",
         f"- Essential selected: `{summary['class_counts']['essential_selected']}`",
         f"- Redundant selected: `{summary['class_counts']['redundant_selected']}`",
+        f"- Harmful selected: `{summary['class_counts']['harmful_selected']}`",
         f"- Missed critical: `{summary['class_counts']['missed_critical']}`",
         f"- Correctly omitted: `{summary['class_counts']['correctly_omitted']}`",
+        f"- Harmful additions: `{summary['class_counts']['harmful_addition']}`",
         "",
         "## Leave One Out",
         "",
@@ -488,7 +490,10 @@ def run_transition(
     )
 
     selected_to_test = sorted(selected)
-    if baseline_validity["category"] == "degenerate_baseline":
+    leave_one_out_applicable = (
+        baseline_validity["category"] == "valid_causal_baseline"
+    )
+    if not leave_one_out_applicable:
         selected_to_test = []
     if args.max_leave:
         selected_to_test = selected_to_test[: args.max_leave]
@@ -627,8 +632,7 @@ def run_transition(
         "selected_blocks_tested": selected_to_test,
         "omitted_blocks_tested": sampled_blocks,
         "selected_test_coverage": len(selected_to_test) / len(selected),
-        "leave_one_out_applicable": baseline_validity["category"]
-        != "degenerate_baseline",
+        "leave_one_out_applicable": leave_one_out_applicable,
         "is_partial": bool(args.max_leave or args.max_add),
         "intact_quality": intact_quality,
         "intact_validity": baseline_validity,
@@ -691,8 +695,8 @@ def write_pooled_report(
         f"- Budget: `{summary['budget']}`",
         f"- Transitions completed: `{summary['transitions_completed']}`",
         "",
-        "| Transition | Validity | Intact Jaccard | Intact edit | LOO tested | Add tested | Essential | Redundant | Missed | Correctly omitted |",
-        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Transition | Validity | Intact Jaccard | Intact edit | LOO tested | Add tested | Essential | Redundant | Harmful remove | Missed | Correctly omitted | Harmful add |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for transition in summary["transition_summaries"]:
         counts = transition["class_counts"]
@@ -705,8 +709,10 @@ def write_pooled_report(
             f"{len(transition['omitted_blocks_tested'])} | "
             f"{counts['essential_selected']} | "
             f"{counts['redundant_selected']} | "
+            f"{counts['harmful_selected']} | "
             f"{counts['missed_critical']} | "
-            f"{counts['correctly_omitted']} |"
+            f"{counts['correctly_omitted']} | "
+            f"{counts['harmful_addition']} |"
         )
     for title, key in (
         ("Pooled Leave-One-Out Jaccard Correlations", "pooled_remove_jaccard_correlations"),

@@ -33,6 +33,7 @@ POLICY_NAME = "graphlb_residual_boundary_v1"
 POLICY_LAMBDA = 0.859
 DEFAULT_BUDGET = 0.20
 DEFAULT_LAYER_ID = 1
+CAUSAL_EPSILON = 1e-6
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -61,6 +62,15 @@ def jaccard_similarity(left: list[int], right: list[int]) -> float:
     if not union:
         return 1.0
     return len(left_set & right_set) / len(union)
+
+
+def normalized_edit_similarity(
+    left: list[int],
+    right: list[int],
+) -> float:
+    distance = edit_distance(left, right)
+    denominator = max(len(left), len(right), 1)
+    return 1.0 - (distance / denominator)
 
 
 def edit_distance(left: list[int], right: list[int]) -> int:
@@ -372,10 +382,29 @@ def quality_metrics(
 ) -> dict[str, Any]:
     tokens = result["output_token_ids"]
     teacher_tokens = teacher["output_token_ids"]
+    output_text = result.get("generated_output", "")
+    teacher_text = teacher.get("generated_output", "")
     return {
         "exact_match": tokens == teacher_tokens,
         "jaccard": jaccard_similarity(tokens, teacher_tokens),
         "edit_distance": edit_distance(tokens, teacher_tokens),
+        "edit_similarity": normalized_edit_similarity(tokens, teacher_tokens),
+        "normalized_edit_similarity": normalized_edit_similarity(
+            tokens,
+            teacher_tokens,
+        ),
+        "output_token_ids": tokens,
+        "output_text": output_text,
+        "output_token_count": len(tokens),
+        "teacher_token_count": len(teacher_tokens),
+        "output_char_count": len(output_text),
+        "teacher_char_count": len(teacher_text),
+        "output_character_count": len(output_text),
+        "teacher_character_count": len(teacher_text),
+        "teacher_output_token_ids": teacher_tokens,
+        "teacher_output_text": teacher_text,
+        "output_nonempty": bool(tokens) and bool(output_text.strip()),
+        "teacher_nonempty": bool(teacher_tokens) and bool(teacher_text.strip()),
         "output_token_ids_sha256": result["output_token_ids_sha256"],
         "ttft_seconds": result["ttft_seconds"],
         "total_request_seconds": result["total_request_seconds"],
@@ -396,8 +425,9 @@ def error_mass(nodes: list[dict[str, Any]], selected: set[int]) -> float:
 
 def predictor_correlations(
     contributions: list[dict[str, Any]],
+    target_key: str = "delta_q_jaccard",
 ) -> dict[str, dict[str, float | None]]:
-    targets = [record["delta_q_jaccard"] for record in contributions]
+    targets = [record[target_key] for record in contributions]
     predictors = {
         "residual_rank": [
             record["residual_rank"] for record in contributions
@@ -442,6 +472,37 @@ def predictor_correlations(
     return correlations
 
 
+def quality_confirmation(
+    delta_jaccard: float,
+    delta_edit: float,
+) -> str:
+    if delta_edit > CAUSAL_EPSILON and delta_jaccard > CAUSAL_EPSILON:
+        return "strong_beneficial"
+    if delta_edit > CAUSAL_EPSILON:
+        return "lexical_recovery"
+    if delta_jaccard > CAUSAL_EPSILON:
+        return "token_overlap_recovery"
+    if delta_edit < -CAUSAL_EPSILON or delta_jaccard < -CAUSAL_EPSILON:
+        return "harmful"
+    return "neutral"
+
+
+def baseline_validity(quality: dict[str, Any]) -> dict[str, Any]:
+    if not quality["teacher_nonempty"] or not quality["output_nonempty"]:
+        category = "degenerate"
+    elif quality["edit_similarity"] <= CAUSAL_EPSILON:
+        category = "floor_limited"
+    else:
+        category = "valid"
+    return {
+        "category": category,
+        "teacher_nonempty": quality["teacher_nonempty"],
+        "intact_nonempty": quality["output_nonempty"],
+        "intact_jaccard": quality["jaccard"],
+        "intact_edit_similarity": quality["edit_similarity"],
+    }
+
+
 def write_report(
     output_dir: Path,
     summary: dict[str, Any],
@@ -458,61 +519,57 @@ def write_report(
         f"- Layer: `{summary['layer_id']}`",
         f"- Selected blocks: `{summary['selected_blocks']}`",
         f"- Intact output hash: `{intact['output_token_ids_sha256']}`",
+        f"- Baseline validity: `{summary['baseline_validity']['category']}`",
         "",
         "## Intact Condition",
         "",
-        "| B | Error mass | Jaccard | Exact match | Edit distance | TTFT (s) |",
-        "| ---: | ---: | ---: | :---: | ---: | ---: |",
+        "| B | Error mass | Jaccard | Edit similarity | Tokens | Chars | TTFT (s) |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         (
             f"| {summary['effective_budget']:.4f} | "
             f"{summary['intact_error_mass']:.4f} | "
             f"{intact['jaccard']:.4f} | "
-            f"{intact['exact_match']} | {intact['edit_distance']} | "
+            f"{intact['edit_similarity']:.4f} | "
+            f"{intact['output_token_count']} | "
+            f"{intact['output_char_count']} | "
             f"{intact['ttft_seconds'] or 0.0:.6f} |"
         ),
         "",
         "## Marginal Contributions",
         "",
         (
-            "| Block | Delta Q | Q without block | Error mass without block | "
-            "Residual rank | Coherence rank | GraphLB score | Teacher error | "
-            "Curvature | Entropy | Pressure |"
+            "| Block | Class | Confirmation | Delta Q-J | Delta Q-E | "
+            "Q-J after | Q-E after | Error mass after | Boundary dist |"
         ),
-        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for record in sorted(
         contributions,
-        key=lambda item: item["delta_q_jaccard"],
+        key=lambda item: item["delta_q_edit"],
         reverse=True,
     ):
         lines.append(
-            f"| {record['block_index']} | "
+            f"| {record['block_index']} | {record['causal_class']} | "
+            f"{record['jaccard_confirmation']} | "
             f"{record['delta_q_jaccard']:+.4f} | "
+            f"{record['delta_q_edit']:+.4f} | "
             f"{record['ablated_quality']['jaccard']:.4f} | "
+            f"{record['ablated_quality']['edit_similarity']:.4f} | "
             f"{record['ablated_error_mass']:.4f} | "
-            f"{record['residual_rank']:.4f} | "
-            f"{record['coherence_rank']:.4f} | "
-            f"{record['graphlb_score']:.4f} | "
-            f"{record['teacher_error']:.6g} | "
-            f"{record['curvature']:.6g} | "
-            f"{record['entropy']:.6g} | "
-            f"{record['pressure']:.6g} |"
+            f"{record.get('boundary_distance_tokens')} |"
         )
     lines.extend(
         [
             "",
-            "## Predictor Correlations with Marginal Delta Q",
+            "## Predictor Correlations with Marginal Delta Q-edit",
             "",
-            (
-                "Exploratory correlations for this single transition "
-                f"(`n={len(contributions)}`)."
-            ),
+            f"Exploratory correlations (`n={len(contributions)}`).",
             "",
             "| Predictor | Spearman | p-value | Pearson | p-value |",
             "| :--- | ---: | ---: | ---: | ---: |",
         ]
     )
-    for name, values in summary["predictor_correlations"].items():
+    for name, values in summary["predictor_correlations_edit"].items():
         if values["spearman"] is None:
             lines.append(f"| {name} | N/A | N/A | N/A | N/A |")
         else:
@@ -567,15 +624,18 @@ def run_controller(args: argparse.Namespace) -> None:
     intact = intact_runs[0]
     request = intact_requests[0]
     nodes = intact_nodes[0]
-    selected_blocks = list(request["frozen_selected_block_indices"])
+    frozen_selected = set(request["frozen_selected_block_indices"])
+    intact_quality = quality_metrics(intact, teacher)
+    validity = baseline_validity(intact_quality)
+    selected_blocks = list(frozen_selected)
+    if validity["category"] != "valid":
+        selected_blocks = []
     if args.max_ablations:
         selected_blocks = selected_blocks[: args.max_ablations]
 
     node_by_index = {
         int(node["block_index"]): node for node in nodes
     }
-    frozen_selected = set(request["frozen_selected_block_indices"])
-    intact_quality = quality_metrics(intact, teacher)
     intact_error_mass = error_mass(nodes, frozen_selected)
     contributions = []
 
@@ -603,11 +663,27 @@ def run_controller(args: argparse.Namespace) -> None:
             )
         quality = quality_metrics(result, teacher)
         node = node_by_index[block_index]
+        delta_jaccard = intact_quality["jaccard"] - quality["jaccard"]
+        delta_edit = (
+            intact_quality["edit_similarity"]
+            - quality["edit_similarity"]
+        )
         contributions.append(
             {
                 "block_index": block_index,
-                "delta_q_jaccard": intact_quality["jaccard"]
-                - quality["jaccard"],
+                "delta_q_jaccard": delta_jaccard,
+                "delta_q_edit": delta_edit,
+                "causal_class": (
+                    "essential_selected"
+                    if delta_edit > CAUSAL_EPSILON
+                    else "redundant_selected"
+                    if abs(delta_edit) <= CAUSAL_EPSILON
+                    else "harmful_selected"
+                ),
+                "jaccard_confirmation": quality_confirmation(
+                    delta_jaccard,
+                    delta_edit,
+                ),
                 "intact_quality": intact_quality,
                 "ablated_quality": quality,
                 "intact_error_mass": intact_error_mass,
@@ -620,6 +696,9 @@ def run_controller(args: argparse.Namespace) -> None:
                 "entropy": float(node["entropy"]),
                 "pressure": float(node["pressure_score"]),
                 "recursive_pressure": float(node["recursive_pressure"]),
+                "boundary_distance_tokens": node.get(
+                    "boundary_distance_tokens"
+                ),
                 "output_token_ids_sha256": result[
                     "output_token_ids_sha256"
                 ],
@@ -639,8 +718,14 @@ def run_controller(args: argparse.Namespace) -> None:
         "intact_repeats": args.intact_repeats,
         "intact_quality": intact_quality,
         "intact_error_mass": intact_error_mass,
+        "baseline_validity": validity,
+        "leave_one_out_skipped": validity["category"] != "valid",
         "teacher_output_hash": teacher["output_token_ids_sha256"],
         "predictor_correlations": predictor_correlations(contributions),
+        "predictor_correlations_edit": predictor_correlations(
+            contributions,
+            target_key="delta_q_edit",
+        ),
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     write_json(output_dir / "summary.json", summary)
