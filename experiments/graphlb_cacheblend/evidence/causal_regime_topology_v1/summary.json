@@ -1,0 +1,130 @@
+{
+  "interpretation_only": true,
+  "model": {
+    "coefficients": {
+      "delta_laplacian_energy": 0.49145885811927376,
+      "delta_laplacian_x_contradictory": 0.07352235603535312,
+      "delta_laplacian_x_reconfigurable": 0.03765869760831435,
+      "delta_neighbor_support": 2.573862451265098,
+      "delta_neighbor_x_contradictory": -0.014704471207067431,
+      "delta_neighbor_x_reconfigurable": -0.19402276334226204,
+      "graph_distance": -0.03543307876201174,
+      "intercept": -0.2888085888405796,
+      "regime_contradictory": 0.7612496390007533,
+      "regime_reconfigurable": 0.7612496390007528
+    },
+    "condition_number": 9.320184260855336e+17,
+    "formula": "Gamma_edit ~ d_laplacian + d_neighbor + graph_distance + regime + d_laplacian*regime + d_neighbor*regime",
+    "interpretation_only": true,
+    "n": 30,
+    "not_for_deployment": true,
+    "r_squared_in_sample": 0.828225583128738,
+    "rank": 9,
+    "rmse_in_sample": 0.1881868966073233,
+    "singular_values": [
+      92.70572292179081,
+      5.9822356709420195,
+      4.835877861045404,
+      2.6808891651471405,
+      1.7635785540279265,
+      1.5271057522685123,
+      1.03538895358961,
+      0.28182099574097785,
+      0.10703444500639206,
+      9.94676932634838e-17
+    ]
+  },
+  "not_for_deployment": true,
+  "record_count": 30,
+  "regimes": {
+    "contradictory": {
+      "correlations": {
+        "delta_laplacian_energy": {
+          "gamma_edit": null,
+          "gamma_jaccard": null
+        },
+        "delta_max_gap": {
+          "gamma_edit": null,
+          "gamma_jaccard": null
+        },
+        "delta_neighbor_support": {
+          "gamma_edit": null,
+          "gamma_jaccard": null
+        },
+        "graph_distance": {
+          "gamma_edit": null,
+          "gamma_jaccard": null
+        },
+        "residual_difference": {
+          "gamma_edit": null,
+          "gamma_jaccard": null
+        }
+      },
+      "mean_gamma_edit": 0.0,
+      "n": 6,
+      "transitions": [
+        "contradictory_insertion"
+      ]
+    },
+    "fragile": {
+      "correlations": {
+        "delta_laplacian_energy": {
+          "gamma_edit": 0.43829947542201164,
+          "gamma_jaccard": 0.4320600186217873
+        },
+        "delta_max_gap": {
+          "gamma_edit": -0.02930481571492776,
+          "gamma_jaccard": -0.10832866510371254
+        },
+        "delta_neighbor_support": {
+          "gamma_edit": -0.2030905986149808,
+          "gamma_jaccard": -0.2917192447981966
+        },
+        "graph_distance": {
+          "gamma_edit": -0.6840376422484066,
+          "gamma_jaccard": -0.3890869190644532
+        },
+        "residual_difference": {
+          "gamma_edit": -0.5170334471824851,
+          "gamma_jaccard": -0.5659129624198992
+        }
+      },
+      "mean_gamma_edit": -0.6822916666666666,
+      "n": 12,
+      "transitions": [
+        "deleted",
+        "reordered"
+      ]
+    },
+    "reconfigurable": {
+      "correlations": {
+        "delta_laplacian_energy": {
+          "gamma_edit": 0.17407765595569785,
+          "gamma_jaccard": -0.658504607868518
+        },
+        "delta_max_gap": {
+          "gamma_edit": 0.351839597706834,
+          "gamma_jaccard": -0.2059797704891187
+        },
+        "delta_neighbor_support": {
+          "gamma_edit": 0.0,
+          "gamma_jaccard": 0.5376667608497979
+        },
+        "graph_distance": {
+          "gamma_edit": 0.48292395643950015,
+          "gamma_jaccard": -0.17398236864304056
+        },
+        "residual_difference": {
+          "gamma_edit": -0.21835657337057335,
+          "gamma_jaccard": -0.1809341712615245
+        }
+      },
+      "mean_gamma_edit": 0.020833333333333332,
+      "n": 12,
+      "transitions": [
+        "inserted",
+        "multiple_simultaneous_edits"
+      ]
+    }
+  }
+}
