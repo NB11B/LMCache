@@ -499,6 +499,8 @@ class LMCBlender:
             ablated_block_index = None
             added_block_index = None
             intervention_operation = None
+            swap_remove_block_index = None
+            swap_add_block_index = None
             runtime_request_id = os.environ.get("GRAPHLB_REQUEST_ID")
             ablation_block_str = os.environ.get(
                 "GRAPHLB_ABLATE_BLOCK_INDEX", ""
@@ -518,6 +520,12 @@ class LMCBlender:
                         ablation_layer_str = str(control["layer_id"])
                         intervention_operation = control.get(
                             "operation", "remove"
+                        )
+                        swap_remove_block_index = control.get(
+                            "remove_block_index"
+                        )
+                        swap_add_block_index = control.get(
+                            "add_block_index"
                         )
                         runtime_request_id = control.get(
                             "request_id", runtime_request_id
@@ -550,7 +558,43 @@ class LMCBlender:
             if candidate is not None and (
                 ablation_layer is None or ablation_layer == layer_id
             ):
-                if (
+                if intervention_operation == "swap":
+                    remove_candidate = swap_remove_block_index
+                    add_candidate = swap_add_block_index
+                    if remove_candidate is None or add_candidate is None:
+                        logger.warning(
+                            "[GraphLB Causal] Invalid swap control: "
+                            "remove=%r add=%r",
+                            remove_candidate,
+                            add_candidate,
+                        )
+                    elif (
+                        torch.any(top_block_indices == int(remove_candidate))
+                        and not torch.any(top_block_indices == int(add_candidate))
+                    ):
+                        top_block_indices = top_block_indices[
+                            top_block_indices != int(remove_candidate)
+                        ]
+                        top_block_indices = torch.cat(
+                            [
+                                top_block_indices,
+                                torch.tensor(
+                                    [int(add_candidate)],
+                                    device=top_block_indices.device,
+                                    dtype=top_block_indices.dtype,
+                                ),
+                            ]
+                        )
+                        ablated_block_index = int(remove_candidate)
+                        added_block_index = int(add_candidate)
+                        logger.info(
+                            "[GraphLB Causal] Swapped selected block %d "
+                            "for omitted block %d at layer %d",
+                            int(remove_candidate),
+                            int(add_candidate),
+                            layer_id,
+                        )
+                elif (
                     intervention_operation in (None, "remove")
                     and torch.any(top_block_indices == candidate)
                 ):

@@ -255,6 +255,8 @@ def run_worker(args: argparse.Namespace) -> None:
                         "block_index": intervened_block,
                         "layer_id": args.layer_id,
                         "operation": operation,
+                        "remove_block_index": args.swap_remove,
+                        "add_block_index": args.swap_add,
                         "request_id": (
                             f"{operation}:target:{args.target_label}"
                         ),
@@ -292,6 +294,8 @@ def launch_worker(
     ablated_block: int | None = None,
     intervention_operation: str | None = None,
     intervened_block: int | None = None,
+    swap_remove: int | None = None,
+    swap_add: int | None = None,
 ) -> dict[str, Any]:
     command = [
         sys.executable,
@@ -324,6 +328,10 @@ def launch_worker(
         )
     if intervened_block is not None:
         command.extend(["--intervened-block", str(intervened_block)])
+    if swap_remove is not None:
+        command.extend(["--swap-remove", str(swap_remove)])
+    if swap_add is not None:
+        command.extend(["--swap-add", str(swap_add)])
 
     completed = subprocess.run(
         command,
@@ -776,7 +784,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--worker", action="store_true")
     parser.add_argument(
         "--condition",
-        choices=("teacher", "intact", "ablation", "addition"),
+        choices=("teacher", "intact", "ablation", "addition", "swap"),
     )
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
@@ -791,9 +799,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ablated-block", type=int)
     parser.add_argument(
         "--intervention-operation",
-        choices=("remove", "add"),
+        choices=("remove", "add", "swap"),
     )
     parser.add_argument("--intervened-block", type=int)
+    parser.add_argument("--swap-remove", type=int)
+    parser.add_argument("--swap-add", type=int)
     parser.add_argument("--max-ablations", type=int, default=0)
     parser.add_argument("--intact-repeats", type=int, default=2)
     args = parser.parse_args()
