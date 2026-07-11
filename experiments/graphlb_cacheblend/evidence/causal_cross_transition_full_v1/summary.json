@@ -1,0 +1,2596 @@
+{
+  "budget": 0.2,
+  "created_at": "2026-07-11T04:50:17.285152+00:00",
+  "epsilon": 1e-06,
+  "lambda": 0.859,
+  "layer_id": 1,
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "policy": "graphlb_residual_boundary_v1",
+  "pooled_add_edit_ci": {
+    "ci_high": -0.09374797077922079,
+    "ci_low": -0.18970373376623378,
+    "mean": -0.1396103896103896
+  },
+  "pooled_add_edit_correlations": {
+    "boundary_distance_tokens": {
+      "n": 110,
+      "spearman": 0.4264211270382062,
+      "spearman_p": 3.400423567520731e-06
+    },
+    "coherence_rank": {
+      "n": 110,
+      "spearman": 0.025600199810136583,
+      "spearman_p": 0.7906447259840367
+    },
+    "curvature": {
+      "n": 110,
+      "spearman": 0.22554176185778818,
+      "spearman_p": 0.01783186299561072
+    },
+    "entropy": {
+      "n": 110,
+      "spearman": 0.24401555483971554,
+      "spearman_p": 0.010199874436363922
+    },
+    "graphlb_score": {
+      "n": 110,
+      "spearman": 0.12988392405393706,
+      "spearman_p": 0.17624452491747947
+    },
+    "inverted_coherence_rank": {
+      "n": 110,
+      "spearman": -0.025600199810136583,
+      "spearman_p": 0.7906447259840367
+    },
+    "pressure": {
+      "n": 110,
+      "spearman": 0.29866255691191446,
+      "spearman_p": 0.0015281786798943611
+    },
+    "recursive_pressure": {
+      "n": 110,
+      "spearman": 0.3018855739169427,
+      "spearman_p": 0.001349881205266372
+    },
+    "residual_rank": {
+      "n": 110,
+      "spearman": 0.10842119176500942,
+      "spearman_p": 0.2595445270402318
+    },
+    "teacher_error": {
+      "n": 110,
+      "spearman": -0.29745252335011885,
+      "spearman_p": 0.0016004608993811075
+    }
+  },
+  "pooled_add_jaccard_ci": {
+    "ci_high": -0.0668943920403106,
+    "ci_low": -0.15199286799132536,
+    "mean": -0.10578399605645411
+  },
+  "pooled_add_jaccard_correlations": {
+    "boundary_distance_tokens": {
+      "n": 110,
+      "spearman": 0.4035963152149956,
+      "spearman_p": 1.2307382450639145e-05
+    },
+    "coherence_rank": {
+      "n": 110,
+      "spearman": 0.017386905278701636,
+      "spearman_p": 0.8569281379756644
+    },
+    "curvature": {
+      "n": 110,
+      "spearman": 0.21586764028096875,
+      "spearman_p": 0.02351574808475805
+    },
+    "entropy": {
+      "n": 110,
+      "spearman": 0.2734419170142945,
+      "spearman_p": 0.00384725429157682
+    },
+    "graphlb_score": {
+      "n": 110,
+      "spearman": 0.11436184354443647,
+      "spearman_p": 0.2341867625327056
+    },
+    "inverted_coherence_rank": {
+      "n": 110,
+      "spearman": -0.017386905278701636,
+      "spearman_p": 0.8569281379756644
+    },
+    "pressure": {
+      "n": 110,
+      "spearman": 0.30846020415481445,
+      "spearman_p": 0.001043489670418921
+    },
+    "recursive_pressure": {
+      "n": 110,
+      "spearman": 0.3256706176703845,
+      "spearman_p": 0.0005169929979716169
+    },
+    "residual_rank": {
+      "n": 110,
+      "spearman": 0.09343483001994544,
+      "spearman_p": 0.3316059401086949
+    },
+    "teacher_error": {
+      "n": 110,
+      "spearman": -0.3270723300530025,
+      "spearman_p": 0.000487352007959168
+    }
+  },
+  "pooled_remove_edit_ci": {
+    "ci_high": 0.25,
+    "ci_low": 0.06607142857142857,
+    "mean": 0.15178571428571427
+  },
+  "pooled_remove_edit_correlations": {
+    "boundary_distance_tokens": {
+      "n": 35,
+      "spearman": -0.5402305719839616,
+      "spearman_p": 0.0008083486886977561
+    },
+    "coherence_rank": {
+      "n": 35,
+      "spearman": 0.412769334749774,
+      "spearman_p": 0.013728643046963952
+    },
+    "curvature": {
+      "n": 35,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "entropy": {
+      "n": 35,
+      "spearman": -0.3728937713204269,
+      "spearman_p": 0.027369302104848916
+    },
+    "graphlb_score": {
+      "n": 35,
+      "spearman": -0.14237936517057584,
+      "spearman_p": 0.4145541163343618
+    },
+    "inverted_coherence_rank": {
+      "n": 35,
+      "spearman": -0.412769334749774,
+      "spearman_p": 0.013728643046963952
+    },
+    "pressure": {
+      "n": 35,
+      "spearman": 0.04807016075845302,
+      "spearman_p": 0.7839177027342454
+    },
+    "recursive_pressure": {
+      "n": 35,
+      "spearman": 0.028157602256569575,
+      "spearman_p": 0.8724364653591057
+    },
+    "residual_rank": {
+      "n": 35,
+      "spearman": 0.33618965749053736,
+      "spearman_p": 0.04831470965995668
+    },
+    "teacher_error": {
+      "n": 35,
+      "spearman": 0.5510178297943062,
+      "spearman_p": 0.0006028006806813163
+    }
+  },
+  "pooled_remove_jaccard_ci": {
+    "ci_high": 0.22830050818634395,
+    "ci_low": 0.02872063108515595,
+    "mean": 0.12628300351105703
+  },
+  "pooled_remove_jaccard_correlations": {
+    "boundary_distance_tokens": {
+      "n": 35,
+      "spearman": -0.5106012016996977,
+      "spearman_p": 0.0017241542882691376
+    },
+    "coherence_rank": {
+      "n": 35,
+      "spearman": 0.3975702971577336,
+      "spearman_p": 0.018027361029940406
+    },
+    "curvature": {
+      "n": 35,
+      "spearman": null,
+      "spearman_p": null
+    },
+    "entropy": {
+      "n": 35,
+      "spearman": -0.374191510224173,
+      "spearman_p": 0.02679456323212033
+    },
+    "graphlb_score": {
+      "n": 35,
+      "spearman": -0.17924957385491164,
+      "spearman_p": 0.3028613832406434
+    },
+    "inverted_coherence_rank": {
+      "n": 35,
+      "spearman": -0.3975702971577336,
+      "spearman_p": 0.018027361029940406
+    },
+    "pressure": {
+      "n": 35,
+      "spearman": 0.004197412038243736,
+      "spearman_p": 0.9809080847940908
+    },
+    "recursive_pressure": {
+      "n": 35,
+      "spearman": -0.02518447222946241,
+      "spearman_p": 0.8858124667302822
+    },
+    "residual_rank": {
+      "n": 35,
+      "spearman": 0.2916302795264484,
+      "spearman_p": 0.08916424382333879
+    },
+    "teacher_error": {
+      "n": 35,
+      "spearman": 0.5234328271395059,
+      "spearman_p": 0.0012524272034622115
+    }
+  },
+  "source_roots": [
+    "/home/natebnateb/work/lmcache-graphlb/LMCache-cu130/outputs/graphlb_cacheblend/causal_cross_transition_v1/20260711T032352Z"
+  ],
+  "transition_summaries": [
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": -0.4791666666666667,
+        "ci_low": -0.7625,
+        "mean": -0.6208333333333333
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": -0.43323617903810385,
+        "ci_low": -0.671998293723795,
+        "mean": -0.5529839891715649
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 15,
+          "spearman": 0.30904725218262763,
+          "spearman_p": 0.26236743508231203
+        },
+        "coherence_rank": {
+          "n": 15,
+          "spearman": -0.3466876226407682,
+          "spearman_p": 0.2055343073806755
+        },
+        "curvature": {
+          "n": 15,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 15,
+          "spearman": 0.2317854391369707,
+          "spearman_p": 0.40584284207261373
+        },
+        "graphlb_score": {
+          "n": 15,
+          "spearman": -0.15848577035006545,
+          "spearman_p": 0.572653671385155
+        },
+        "inverted_coherence_rank": {
+          "n": 15,
+          "spearman": 0.3466876226407682,
+          "spearman_p": 0.2055343073806755
+        },
+        "pressure": {
+          "n": 15,
+          "spearman": 0.1386750490563073,
+          "spearman_p": 0.6220941281626413
+        },
+        "recursive_pressure": {
+          "n": 15,
+          "spearman": 0.2317854391369707,
+          "spearman_p": 0.40584284207261373
+        },
+        "residual_rank": {
+          "n": 15,
+          "spearman": -0.15848577035006545,
+          "spearman_p": 0.572653671385155
+        },
+        "teacher_error": {
+          "n": 15,
+          "spearman": -0.31895261282950677,
+          "spearman_p": 0.24657331950057018
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 15,
+          "spearman": 0.13489557728178614,
+          "spearman_p": 0.6317076345178214
+        },
+        "coherence_rank": {
+          "n": 15,
+          "spearman": -0.1582774773439624,
+          "spearman_p": 0.57316483573756
+        },
+        "curvature": {
+          "n": 15,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 15,
+          "spearman": 0.10791646182542891,
+          "spearman_p": 0.7018531077469237
+        },
+        "graphlb_score": {
+          "n": 15,
+          "spearman": -0.08813177715743362,
+          "spearman_p": 0.7547905382783635
+        },
+        "inverted_coherence_rank": {
+          "n": 15,
+          "spearman": 0.1582774773439624,
+          "spearman_p": 0.57316483573756
+        },
+        "pressure": {
+          "n": 15,
+          "spearman": 0.18885380819450062,
+          "spearman_p": 0.5002607493101079
+        },
+        "recursive_pressure": {
+          "n": 15,
+          "spearman": 0.10791646182542891,
+          "spearman_p": 0.7018531077469237
+        },
+        "residual_rank": {
+          "n": 15,
+          "spearman": -0.07734013097489072,
+          "spearman_p": 0.7841147951822787
+        },
+        "teacher_error": {
+          "n": 15,
+          "spearman": -0.1672705158294148,
+          "spearman_p": 0.5512710343613569
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 0,
+        "essential_selected": 9,
+        "harmful_addition": 15,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 3
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.8227352165099805,
+      "intact_quality": {
+        "edit_distance": 2,
+        "edit_similarity": 0.875,
+        "exact_match": false,
+        "jaccard": 0.9375,
+        "normalized_edit_similarity": 0.875,
+        "output_char_count": 90,
+        "output_character_count": 90,
+        "output_nonempty": true,
+        "output_text": "  The common design principle shared by these systems is compact, bounded digital control.",
+        "output_token_count": 16,
+        "output_token_ids": [
+          29871,
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438,
+          6757,
+          338,
+          11071,
+          29892,
+          12635,
+          13436,
+          2761,
+          29889
+        ],
+        "output_token_ids_sha256": "f096a5fe4aa01d1a851bcfbd86fb3343ed3db57388276097b5e1a051ef82cf70",
+        "teacher_char_count": 93,
+        "teacher_character_count": 93,
+        "teacher_nonempty": true,
+        "teacher_output_text": " The common design principle shared by these systems is compact, bounded digital control. The",
+        "teacher_output_token_ids": [
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438,
+          6757,
+          338,
+          11071,
+          29892,
+          12635,
+          13436,
+          2761,
+          29889,
+          450
+        ],
+        "teacher_output_token_ids_sha256": "8dcad993787dae34cd08a0bbc897c28041907370dea32d427e52b0baae6e8451",
+        "teacher_token_count": 16,
+        "total_request_seconds": 1.177671356999781,
+        "ttft_seconds": 1.0280864238739014
+      },
+      "intact_validity": {
+        "category": "valid_causal_baseline",
+        "intact_edit_similarity": 0.875,
+        "intact_jaccard": 0.9375,
+        "intact_nonempty": true,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": true,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        6,
+        9,
+        24,
+        28,
+        29,
+        31,
+        32,
+        33,
+        39,
+        41,
+        42,
+        53,
+        57,
+        61
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": 0.546875,
+        "ci_low": 0.19270833333333334,
+        "mean": 0.3697916666666667
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": 0.5409293874441738,
+        "ci_low": 0.20153100275197797,
+        "mean": 0.3639501762618378
+      },
+      "remove_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 12,
+          "spearman": -0.8007928808856524,
+          "spearman_p": 0.001749297066571732
+        },
+        "coherence_rank": {
+          "n": 12,
+          "spearman": 0.45831788932204715,
+          "spearman_p": 0.13401120939905395
+        },
+        "curvature": {
+          "n": 12,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 12,
+          "spearman": -0.2842281484167734,
+          "spearman_p": 0.37060436939404234
+        },
+        "graphlb_score": {
+          "n": 12,
+          "spearman": 0.6075376672408532,
+          "spearman_p": 0.03613784252216362
+        },
+        "inverted_coherence_rank": {
+          "n": 12,
+          "spearman": -0.45831788932204715,
+          "spearman_p": 0.13401120939905395
+        },
+        "pressure": {
+          "n": 12,
+          "spearman": 0.3055452595480314,
+          "spearman_p": 0.33414906243812803
+        },
+        "recursive_pressure": {
+          "n": 12,
+          "spearman": 0.5080578152949825,
+          "spearman_p": 0.09171443245177903
+        },
+        "residual_rank": {
+          "n": 12,
+          "spearman": 0.6430661857929497,
+          "spearman_p": 0.024087641447123512
+        },
+        "teacher_error": {
+          "n": 12,
+          "spearman": 0.7176760747523528,
+          "spearman_p": 0.008588697288135957
+        }
+      },
+      "remove_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 12,
+          "spearman": -0.7102650869396698,
+          "spearman_p": 0.009642399534144199
+        },
+        "coherence_rank": {
+          "n": 12,
+          "spearman": 0.4409342521371097,
+          "spearman_p": 0.15134626094905274
+        },
+        "curvature": {
+          "n": 12,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 12,
+          "spearman": -0.2998352914532346,
+          "spearman_p": 0.3437165914134922
+        },
+        "graphlb_score": {
+          "n": 12,
+          "spearman": 0.5291211025645316,
+          "spearman_p": 0.07690437763509983
+        },
+        "inverted_coherence_rank": {
+          "n": 12,
+          "spearman": -0.4409342521371097,
+          "spearman_p": 0.15134626094905274
+        },
+        "pressure": {
+          "n": 12,
+          "spearman": 0.31394518752162215,
+          "spearman_p": 0.3203402281593826
+        },
+        "recursive_pressure": {
+          "n": 12,
+          "spearman": 0.4338793041029159,
+          "spearman_p": 0.15877123391969963
+        },
+        "residual_rank": {
+          "n": 12,
+          "spearman": 0.5714507907696942,
+          "spearman_p": 0.05225900286822942
+        },
+        "teacher_error": {
+          "n": 12,
+          "spearman": 0.6420002711116317,
+          "spearman_p": 0.024399403532839637
+        }
+      },
+      "sampled_omitted_blocks": [
+        1,
+        6,
+        9,
+        24,
+        28,
+        29,
+        31,
+        32,
+        33,
+        39,
+        41,
+        42,
+        53,
+        57,
+        61
+      ],
+      "selected_blocks": [
+        2,
+        3,
+        4,
+        5,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        44,
+        60
+      ],
+      "selected_blocks_tested": [
+        2,
+        3,
+        4,
+        5,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        44,
+        60
+      ],
+      "selected_test_coverage": 1.0,
+      "target_label": "REORDERED",
+      "transition_type": "reordered"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": -0.2578125,
+        "ci_low": -0.33984375,
+        "mean": -0.3046875
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": -0.11250357551487412,
+        "ci_low": -0.20743885869565215,
+        "mean": -0.15470239797864224
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 16,
+          "spearman": 0.19846769675878903,
+          "spearman_p": 0.4612120786919815
+        },
+        "coherence_rank": {
+          "n": 16,
+          "spearman": 0.1078628786732549,
+          "spearman_p": 0.6909128305838427
+        },
+        "curvature": {
+          "n": 16,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 16,
+          "spearman": -0.07334675749781334,
+          "spearman_p": 0.7871978029727653
+        },
+        "graphlb_score": {
+          "n": 16,
+          "spearman": 0.16395157558334747,
+          "spearman_p": 0.544025159102416
+        },
+        "inverted_coherence_rank": {
+          "n": 16,
+          "spearman": -0.1078628786732549,
+          "spearman_p": 0.6909128305838427
+        },
+        "pressure": {
+          "n": 16,
+          "spearman": 0.1380644847017663,
+          "spearman_p": 0.6101121662566987
+        },
+        "recursive_pressure": {
+          "n": 16,
+          "spearman": -0.07334675749781334,
+          "spearman_p": 0.7871978029727653
+        },
+        "residual_rank": {
+          "n": 16,
+          "spearman": 0.16395157558334747,
+          "spearman_p": 0.544025159102416
+        },
+        "teacher_error": {
+          "n": 16,
+          "spearman": 0.16395157558334747,
+          "spearman_p": 0.544025159102416
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 16,
+          "spearman": 0.05409479310237073,
+          "spearman_p": 0.8422850516390723
+        },
+        "coherence_rank": {
+          "n": 16,
+          "spearman": -0.0714824051709899,
+          "spearman_p": 0.7924954422858865
+        },
+        "curvature": {
+          "n": 16,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 16,
+          "spearman": 0.10432567241171498,
+          "spearman_p": 0.7006048997451695
+        },
+        "graphlb_score": {
+          "n": 16,
+          "spearman": 0.04636696551631777,
+          "spearman_p": 0.8646062291652234
+        },
+        "inverted_coherence_rank": {
+          "n": 16,
+          "spearman": 0.0714824051709899,
+          "spearman_p": 0.7924954422858865
+        },
+        "pressure": {
+          "n": 16,
+          "spearman": 0.2801337499944198,
+          "spearman_p": 0.2933192845641192
+        },
+        "recursive_pressure": {
+          "n": 16,
+          "spearman": 0.10432567241171498,
+          "spearman_p": 0.7006048997451695
+        },
+        "residual_rank": {
+          "n": 16,
+          "spearman": -0.00386391379302648,
+          "spearman_p": 0.9886689583431247
+        },
+        "teacher_error": {
+          "n": 16,
+          "spearman": -0.00386391379302648,
+          "spearman_p": 0.9886689583431247
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 1,
+        "essential_selected": 3,
+        "harmful_addition": 15,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 3
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.9358052145895803,
+      "intact_quality": {
+        "edit_distance": 9,
+        "edit_similarity": 0.4375,
+        "exact_match": false,
+        "jaccard": 0.4375,
+        "normalized_edit_similarity": 0.4375,
+        "output_char_count": 71,
+        "output_character_count": 71,
+        "output_nonempty": true,
+        "output_text": " Use no more than two sentences. Use no more than two sentences. Use no",
+        "output_token_count": 16,
+        "output_token_ids": [
+          4803,
+          694,
+          901,
+          1135,
+          1023,
+          25260,
+          29889,
+          4803,
+          694,
+          901,
+          1135,
+          1023,
+          25260,
+          29889,
+          4803,
+          694
+        ],
+        "output_token_ids_sha256": "a7f5657acba663f4a3bb52f785596d6559663b3d8435748949b472916166a4e4",
+        "teacher_char_count": 45,
+        "teacher_character_count": 45,
+        "teacher_nonempty": true,
+        "teacher_output_text": " Use no more than two sentences. [BLEND_SEP] ",
+        "teacher_output_token_ids": [
+          4803,
+          694,
+          901,
+          1135,
+          1023,
+          25260,
+          29889,
+          518,
+          29933,
+          1307,
+          2797,
+          29918,
+          1660,
+          29925,
+          29962,
+          29871
+        ],
+        "teacher_output_token_ids_sha256": "012a21a5e1affeb04a5b913584f00ac1fd35e5e8ce2b07425130f068f7bee5e6",
+        "teacher_token_count": 16,
+        "total_request_seconds": 0.9395606869998119,
+        "ttft_seconds": 0.779339075088501
+      },
+      "intact_validity": {
+        "category": "valid_causal_baseline",
+        "intact_edit_similarity": 0.4375,
+        "intact_jaccard": 0.4375,
+        "intact_nonempty": true,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": true,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        5,
+        6,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        30
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": 0.3333333333333333,
+        "ci_low": 0.041666666666666664,
+        "mean": 0.1875
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": 0.29102517106549364,
+        "ci_low": 0.004734848484848481,
+        "mean": 0.1451918377321603
+      },
+      "remove_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 6,
+          "spearman": -0.6172133998483678,
+          "spearman_p": 0.19174435734142323
+        },
+        "coherence_rank": {
+          "n": 6,
+          "spearman": 0.9258200997725515,
+          "spearman_p": 0.008049893100837697
+        },
+        "curvature": {
+          "n": 6,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 6,
+          "spearman": -0.8332380897952965,
+          "spearman_p": 0.03939551647885117
+        },
+        "graphlb_score": {
+          "n": 6,
+          "spearman": -0.6789347398332045,
+          "spearman_p": 0.13807618266889357
+        },
+        "inverted_coherence_rank": {
+          "n": 6,
+          "spearman": -0.9258200997725515,
+          "spearman_p": 0.008049893100837697
+        },
+        "pressure": {
+          "n": 6,
+          "spearman": 0.09258200997725516,
+          "spearman_p": 0.8615237650768769
+        },
+        "recursive_pressure": {
+          "n": 6,
+          "spearman": 0.09258200997725516,
+          "spearman_p": 0.8615237650768769
+        },
+        "residual_rank": {
+          "n": 6,
+          "spearman": 0.7406560798180413,
+          "spearman_p": 0.09216726216588658
+        },
+        "teacher_error": {
+          "n": 6,
+          "spearman": 0.8332380897952965,
+          "spearman_p": 0.03939551647885117
+        }
+      },
+      "remove_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 6,
+          "spearman": -0.5161002296110789,
+          "spearman_p": 0.29458374146246064
+        },
+        "coherence_rank": {
+          "n": 6,
+          "spearman": 0.9411239481143202,
+          "spearman_p": 0.005097540564861477
+        },
+        "curvature": {
+          "n": 6,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 6,
+          "spearman": -0.8804062740424288,
+          "spearman_p": 0.02059873477492037
+        },
+        "graphlb_score": {
+          "n": 6,
+          "spearman": -0.6982532518267538,
+          "spearman_p": 0.12283946337339603
+        },
+        "inverted_coherence_rank": {
+          "n": 6,
+          "spearman": -0.9411239481143202,
+          "spearman_p": 0.005097540564861477
+        },
+        "pressure": {
+          "n": 6,
+          "spearman": -0.030358837035945815,
+          "spearman_p": 0.9544757346935634
+        },
+        "recursive_pressure": {
+          "n": 6,
+          "spearman": -0.030358837035945815,
+          "spearman_p": 0.9544757346935634
+        },
+        "residual_rank": {
+          "n": 6,
+          "spearman": 0.6982532518267538,
+          "spearman_p": 0.12283946337339603
+        },
+        "teacher_error": {
+          "n": 6,
+          "spearman": 0.7589709258986453,
+          "spearman_p": 0.08014122805832388
+        }
+      },
+      "sampled_omitted_blocks": [
+        1,
+        5,
+        6,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        30
+      ],
+      "selected_blocks": [
+        2,
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "selected_blocks_tested": [
+        2,
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "selected_test_coverage": 1.0,
+      "target_label": "DELETED",
+      "transition_type": "deleted"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.011029411764705883,
+        "mean": -0.003676470588235294
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": 0.0018575851393188814,
+        "ci_low": -0.0016806722689075668,
+        "mean": 5.897095680377153e-05
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": 0.03500700210070024,
+          "spearman_p": 0.8938902347498959
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": -0.42008402520840293,
+          "spearman_p": 0.0931836050837167
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": 0.45509102730910317,
+          "spearman_p": 0.06642525920782925
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": 0.03500700210070024,
+          "spearman_p": 0.8938902347498959
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": 0.42008402520840293,
+          "spearman_p": 0.0931836050837167
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": 0.17503501050350123,
+          "spearman_p": 0.5016256654535165
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": 0.45509102730910317,
+          "spearman_p": 0.06642525920782925
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": 0.03500700210070024,
+          "spearman_p": 0.8938902347498959
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": -0.5251050315105036,
+          "spearman_p": 0.03043117954183105
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 16,
+        "essential_selected": 0,
+        "harmful_addition": 1,
+        "harmful_selected": 1,
+        "missed_critical": 0,
+        "redundant_selected": 4
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 15,
+        "edit_similarity": 0.0625,
+        "exact_match": false,
+        "jaccard": 0.2,
+        "normalized_edit_similarity": 0.0625,
+        "output_char_count": 94,
+        "output_character_count": 94,
+        "output_nonempty": true,
+        "output_text": " What is the significance of this shared principle in the context of spacecraft navigation and",
+        "output_token_count": 16,
+        "output_token_ids": [
+          1724,
+          338,
+          278,
+          26002,
+          310,
+          445,
+          7258,
+          12502,
+          297,
+          278,
+          3030,
+          310,
+          2913,
+          17293,
+          11322,
+          322
+        ],
+        "output_token_ids_sha256": "6d7879abd5de8ab643edab9a39e844b6f045a85b046ba3561aa615d7962e1919",
+        "teacher_char_count": 96,
+        "teacher_character_count": 96,
+        "teacher_nonempty": true,
+        "teacher_output_text": " What common design principle is shared by these systems? What common design principle is shared",
+        "teacher_output_token_ids": [
+          1724,
+          3619,
+          2874,
+          12502,
+          338,
+          7258,
+          491,
+          1438,
+          6757,
+          29973,
+          1724,
+          3619,
+          2874,
+          12502,
+          338,
+          7258
+        ],
+        "teacher_output_token_ids_sha256": "2a7847359c4028a9641d8fb6c7892e98ef6d70fddb5ff9b6db1aa02dcf3ca4fd",
+        "teacher_token_count": 16,
+        "total_request_seconds": 0.9707323409998025,
+        "ttft_seconds": 0.806384801864624
+      },
+      "intact_validity": {
+        "category": "valid_causal_baseline",
+        "intact_edit_similarity": 0.0625,
+        "intact_jaccard": 0.2,
+        "intact_nonempty": true,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": true,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.2625,
+        "mean": -0.0875
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.4254545454545454,
+        "mean": -0.1418181818181818
+      },
+      "remove_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "coherence_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "curvature": {
+          "n": 5,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "graphlb_score": {
+          "n": 5,
+          "spearman": 0.35355339059327373,
+          "spearman_p": 0.5594043441634877
+        },
+        "inverted_coherence_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "pressure": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "recursive_pressure": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "residual_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "teacher_error": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        }
+      },
+      "remove_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "coherence_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "curvature": {
+          "n": 5,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "graphlb_score": {
+          "n": 5,
+          "spearman": 0.35355339059327373,
+          "spearman_p": 0.5594043441634877
+        },
+        "inverted_coherence_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "pressure": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "recursive_pressure": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "residual_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "teacher_error": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        }
+      },
+      "sampled_omitted_blocks": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_test_coverage": 1.0,
+      "target_label": "INSERTED",
+      "transition_type": "inserted"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": 0.04411764705882353,
+        "ci_low": 0.0,
+        "mean": 0.014705882352941176
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": 0.05704099821746881,
+        "ci_low": 0.0,
+        "mean": 0.019013666072489603
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": 0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": -0.3572172541558801,
+          "spearman_p": 0.15924590669837793
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.10377091535383602
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 16,
+        "essential_selected": 1,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 1,
+        "redundant_selected": 4
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 7,
+        "edit_similarity": 0.5625,
+        "exact_match": false,
+        "jaccard": 0.45454545454545453,
+        "normalized_edit_similarity": 0.5625,
+        "output_char_count": 87,
+        "output_character_count": 87,
+        "output_nonempty": true,
+        "output_text": " The common design principle shared by these systems is the use of unconstrained decent",
+        "output_token_count": 16,
+        "output_token_ids": [
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438,
+          6757,
+          338,
+          278,
+          671,
+          310,
+          443,
+          3075,
+          22042,
+          27189
+        ],
+        "output_token_ids_sha256": "6278be0013dac3d079f5c16be7dc72b3d0cecb5540d29afd79633c51f17d8af1",
+        "teacher_char_count": 89,
+        "teacher_character_count": 89,
+        "teacher_nonempty": true,
+        "teacher_output_text": " The common design principle shared by these systems is that of rigid centralized control",
+        "teacher_output_token_ids": [
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438,
+          6757,
+          338,
+          393,
+          310,
+          12912,
+          333,
+          6555,
+          1891,
+          2761
+        ],
+        "teacher_output_token_ids_sha256": "d53d6ce3b56fab3c9b8a6be062a6b8934d4c54e8ec71d13baa4c43a4ad9421aa",
+        "teacher_token_count": 16,
+        "total_request_seconds": 0.9982949769996594,
+        "ttft_seconds": 0.8398010730743408
+      },
+      "intact_validity": {
+        "category": "valid_causal_baseline",
+        "intact_edit_similarity": 0.5625,
+        "intact_jaccard": 0.45454545454545453,
+        "intact_nonempty": true,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": true,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": 0.2625,
+        "ci_low": 0.0,
+        "mean": 0.0875
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": 0.13426573426573424,
+        "ci_low": 0.0,
+        "mean": 0.04475524475524475
+      },
+      "remove_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "coherence_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "curvature": {
+          "n": 5,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "graphlb_score": {
+          "n": 5,
+          "spearman": -0.35355339059327373,
+          "spearman_p": 0.5594043441634877
+        },
+        "inverted_coherence_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "pressure": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "recursive_pressure": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "residual_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "teacher_error": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        }
+      },
+      "remove_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "coherence_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "curvature": {
+          "n": 5,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "graphlb_score": {
+          "n": 5,
+          "spearman": -0.35355339059327373,
+          "spearman_p": 0.5594043441634877
+        },
+        "inverted_coherence_rank": {
+          "n": 5,
+          "spearman": -0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "pressure": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "recursive_pressure": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "residual_rank": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        },
+        "teacher_error": {
+          "n": 5,
+          "spearman": 0.7071067811865475,
+          "spearman_p": 0.18169011381620942
+        }
+      },
+      "sampled_omitted_blocks": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_test_coverage": 1.0,
+      "target_label": "CONTRADICTORY_INSERTION",
+      "transition_type": "contradictory_insertion"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 17,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 17,
+        "essential_selected": 0,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 0
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.8643598138075322,
+      "intact_quality": {
+        "edit_distance": 16,
+        "edit_similarity": 0.0,
+        "exact_match": false,
+        "jaccard": 0.0,
+        "normalized_edit_similarity": 0.0,
+        "output_char_count": 0,
+        "output_character_count": 0,
+        "output_nonempty": false,
+        "output_text": "",
+        "output_token_count": 1,
+        "output_token_ids": [
+          2
+        ],
+        "output_token_ids_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "teacher_char_count": 57,
+        "teacher_character_count": 57,
+        "teacher_nonempty": true,
+        "teacher_output_text": " [BLEND_SEP]  The common design principle shared by these",
+        "teacher_output_token_ids": [
+          518,
+          29933,
+          1307,
+          2797,
+          29918,
+          1660,
+          29925,
+          29962,
+          29871,
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438
+        ],
+        "teacher_output_token_ids_sha256": "85fe31197a72813883a90f973cdf0272084c56daed1e73e25e46c1fef634262d",
+        "teacher_token_count": 16,
+        "total_request_seconds": 0.765339927000241,
+        "ttft_seconds": 0.7646088600158691
+      },
+      "intact_validity": {
+        "category": "degenerate_baseline",
+        "intact_edit_similarity": 0.0,
+        "intact_jaccard": 0.0,
+        "intact_nonempty": false,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": false,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": null,
+        "ci_low": null,
+        "mean": null
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": null,
+        "ci_low": null,
+        "mean": null
+      },
+      "remove_edit_correlations": {},
+      "remove_jaccard_correlations": {},
+      "sampled_omitted_blocks": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "selected_blocks": [
+        2,
+        19,
+        23,
+        26,
+        27
+      ],
+      "selected_blocks_tested": [],
+      "selected_test_coverage": 0.0,
+      "target_label": "SEMANTIC_REPLACEMENT",
+      "transition_type": "semantic_replacement"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "coherence_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "curvature": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "graphlb_score": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "inverted_coherence_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "pressure": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "recursive_pressure": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "residual_rank": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "teacher_error": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 14,
+        "essential_selected": 0,
+        "harmful_addition": 0,
+        "harmful_selected": 0,
+        "missed_critical": 0,
+        "redundant_selected": 0
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.9204659789469707,
+      "intact_quality": {
+        "edit_distance": 16,
+        "edit_similarity": 0.0,
+        "exact_match": false,
+        "jaccard": 0.0,
+        "normalized_edit_similarity": 0.0,
+        "output_char_count": 0,
+        "output_character_count": 0,
+        "output_nonempty": false,
+        "output_text": "",
+        "output_token_count": 1,
+        "output_token_ids": [
+          2
+        ],
+        "output_token_ids_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "teacher_char_count": 93,
+        "teacher_character_count": 93,
+        "teacher_nonempty": true,
+        "teacher_output_text": " The common design principle shared by these systems is compact, bounded digital control. The",
+        "teacher_output_token_ids": [
+          450,
+          3619,
+          2874,
+          12502,
+          7258,
+          491,
+          1438,
+          6757,
+          338,
+          11071,
+          29892,
+          12635,
+          13436,
+          2761,
+          29889,
+          450
+        ],
+        "teacher_output_token_ids_sha256": "8dcad993787dae34cd08a0bbc897c28041907370dea32d427e52b0baae6e8451",
+        "teacher_token_count": 16,
+        "total_request_seconds": 0.11732109999957174,
+        "ttft_seconds": 0.11661005020141602
+      },
+      "intact_validity": {
+        "category": "degenerate_baseline",
+        "intact_edit_similarity": 0.0,
+        "intact_jaccard": 0.0,
+        "intact_nonempty": false,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": false,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        1,
+        6,
+        20,
+        21,
+        29,
+        34,
+        35,
+        37,
+        38,
+        47,
+        48,
+        54,
+        56,
+        58
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL",
+        "REORDERED"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": null,
+        "ci_low": null,
+        "mean": null
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": null,
+        "ci_low": null,
+        "mean": null
+      },
+      "remove_edit_correlations": {},
+      "remove_jaccard_correlations": {},
+      "sampled_omitted_blocks": [
+        1,
+        6,
+        20,
+        21,
+        29,
+        34,
+        35,
+        37,
+        38,
+        47,
+        48,
+        54,
+        56,
+        58
+      ],
+      "selected_blocks": [
+        2,
+        23,
+        28,
+        39,
+        44,
+        45,
+        52,
+        53,
+        55,
+        59,
+        60,
+        61
+      ],
+      "selected_blocks_tested": [],
+      "selected_test_coverage": 0.0,
+      "target_label": "ORIGINAL",
+      "transition_type": "return_to_prior"
+    },
+    {
+      "add_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.24234693877551022,
+        "mean": -0.09693877551020409
+      },
+      "add_delta_q_jaccard_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.21258503401360546,
+        "mean": -0.08503401360544217
+      },
+      "add_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "coherence_rank": {
+          "n": 14,
+          "spearman": -0.10127393670836667,
+          "spearman_p": 0.7304773852271074
+        },
+        "curvature": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 14,
+          "spearman": 0.05063696835418333,
+          "spearman_p": 0.8635081393692902
+        },
+        "graphlb_score": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "inverted_coherence_rank": {
+          "n": 14,
+          "spearman": 0.10127393670836667,
+          "spearman_p": 0.7304773852271074
+        },
+        "pressure": {
+          "n": 14,
+          "spearman": 0.3038218101251,
+          "spearman_p": 0.2909520677232374
+        },
+        "recursive_pressure": {
+          "n": 14,
+          "spearman": 0.20254787341673333,
+          "spearman_p": 0.4873949362586205
+        },
+        "residual_rank": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "teacher_error": {
+          "n": 14,
+          "spearman": 0.0,
+          "spearman_p": 1.0
+        }
+      },
+      "add_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "coherence_rank": {
+          "n": 14,
+          "spearman": -0.10127393670836667,
+          "spearman_p": 0.7304773852271074
+        },
+        "curvature": {
+          "n": 14,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 14,
+          "spearman": 0.05063696835418333,
+          "spearman_p": 0.8635081393692902
+        },
+        "graphlb_score": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "inverted_coherence_rank": {
+          "n": 14,
+          "spearman": 0.10127393670836667,
+          "spearman_p": 0.7304773852271074
+        },
+        "pressure": {
+          "n": 14,
+          "spearman": 0.3038218101251,
+          "spearman_p": 0.2909520677232374
+        },
+        "recursive_pressure": {
+          "n": 14,
+          "spearman": 0.20254787341673333,
+          "spearman_p": 0.4873949362586205
+        },
+        "residual_rank": {
+          "n": 14,
+          "spearman": 0.6076436202502,
+          "spearman_p": 0.021165098361822645
+        },
+        "teacher_error": {
+          "n": 14,
+          "spearman": 0.0,
+          "spearman_p": 1.0
+        }
+      },
+      "budget": 0.2,
+      "class_counts": {
+        "correctly_omitted": 12,
+        "essential_selected": 0,
+        "harmful_addition": 2,
+        "harmful_selected": 1,
+        "missed_critical": 0,
+        "redundant_selected": 6
+      },
+      "epsilon": 1e-06,
+      "intact_error_mass": 0.8594323660881458,
+      "intact_quality": {
+        "edit_distance": 4,
+        "edit_similarity": 0.75,
+        "exact_match": false,
+        "jaccard": 0.6666666666666666,
+        "normalized_edit_similarity": 0.75,
+        "output_char_count": 72,
+        "output_character_count": 72,
+        "output_nonempty": true,
+        "output_text": " The Apollo computer depended on rigid centralized control, while Graph-",
+        "output_token_count": 16,
+        "output_token_ids": [
+          450,
+          28017,
+          417,
+          6601,
+          1401,
+          2760,
+          373,
+          12912,
+          333,
+          6555,
+          1891,
+          2761,
+          29892,
+          1550,
+          12367,
+          29899
+        ],
+        "output_token_ids_sha256": "9a4d706fffa4144612daabb445863c9100c6efe135f1efe073d0a0d2836a0e8c",
+        "teacher_char_count": 59,
+        "teacher_character_count": 59,
+        "teacher_nonempty": true,
+        "teacher_output_text": " The Apollo computer depended on rigid centralized control.",
+        "teacher_output_token_ids": [
+          450,
+          28017,
+          417,
+          6601,
+          1401,
+          2760,
+          373,
+          12912,
+          333,
+          6555,
+          1891,
+          2761,
+          29889,
+          2
+        ],
+        "teacher_output_token_ids_sha256": "4a52ac762b518f643a965218ddbba5aa7722a71cb69fba6909e576b5e7bc501a",
+        "teacher_token_count": 14,
+        "total_request_seconds": 0.9482123910001974,
+        "ttft_seconds": 0.7757525444030762
+      },
+      "intact_validity": {
+        "category": "valid_causal_baseline",
+        "intact_edit_similarity": 0.75,
+        "intact_jaccard": 0.6666666666666666,
+        "intact_nonempty": true,
+        "teacher_nonempty": true
+      },
+      "is_partial": false,
+      "lambda": 0.859,
+      "layer_id": 1,
+      "leave_one_out_applicable": true,
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "omitted_blocks_tested": [
+        0,
+        1,
+        7,
+        10,
+        11,
+        12,
+        14,
+        17,
+        22,
+        28,
+        29,
+        31,
+        32,
+        33
+      ],
+      "policy": "graphlb_residual_boundary_v1",
+      "precondition_labels": [
+        "ORIGINAL"
+      ],
+      "remove_delta_q_edit_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.10714285714285714,
+        "mean": -0.03571428571428571
+      },
+      "remove_delta_q_jaccard_ci": {
+        "ci_high": 0.0,
+        "ci_low": -0.14285714285714285,
+        "mean": -0.04761904761904762
+      },
+      "remove_edit_correlations": {
+        "boundary_distance_tokens": {
+          "n": 7,
+          "spearman": -0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "coherence_rank": {
+          "n": 7,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "curvature": {
+          "n": 7,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 7,
+          "spearman": 0.0,
+          "spearman_p": 1.0
+        },
+        "graphlb_score": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "inverted_coherence_rank": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "pressure": {
+          "n": 7,
+          "spearman": -0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "recursive_pressure": {
+          "n": 7,
+          "spearman": 0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "residual_rank": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "teacher_error": {
+          "n": 7,
+          "spearman": 0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        }
+      },
+      "remove_jaccard_correlations": {
+        "boundary_distance_tokens": {
+          "n": 7,
+          "spearman": -0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "coherence_rank": {
+          "n": 7,
+          "spearman": -0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "curvature": {
+          "n": 7,
+          "spearman": null,
+          "spearman_p": null
+        },
+        "entropy": {
+          "n": 7,
+          "spearman": 0.0,
+          "spearman_p": 1.0
+        },
+        "graphlb_score": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "inverted_coherence_rank": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "pressure": {
+          "n": 7,
+          "spearman": -0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "recursive_pressure": {
+          "n": 7,
+          "spearman": 0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        },
+        "residual_rank": {
+          "n": 7,
+          "spearman": 0.408248290463863,
+          "spearman_p": 0.3632174676491228
+        },
+        "teacher_error": {
+          "n": 7,
+          "spearman": 0.2041241452319315,
+          "spearman_p": 0.6606421552406503
+        }
+      },
+      "sampled_omitted_blocks": [
+        0,
+        1,
+        7,
+        10,
+        11,
+        12,
+        14,
+        17,
+        22,
+        28,
+        29,
+        31,
+        32,
+        33
+      ],
+      "selected_blocks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "selected_blocks_tested": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "selected_test_coverage": 1.0,
+      "target_label": "MULTIPLE_EDITS",
+      "transition_type": "multiple_simultaneous_edits"
+    }
+  ],
+  "transitions_completed": [
+    "reordered",
+    "deleted",
+    "inserted",
+    "contradictory_insertion",
+    "semantic_replacement",
+    "return_to_prior",
+    "multiple_simultaneous_edits"
+  ]
+}

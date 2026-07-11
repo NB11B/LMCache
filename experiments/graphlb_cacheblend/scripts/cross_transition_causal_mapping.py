@@ -376,6 +376,10 @@ def write_transition_report(
         f"- Missed critical: `{summary['class_counts']['missed_critical']}`",
         f"- Correctly omitted: `{summary['class_counts']['correctly_omitted']}`",
         f"- Harmful additions: `{summary['class_counts']['harmful_addition']}`",
+        f"- Remove Jaccard mean CI: `{summary['remove_delta_q_jaccard_ci']}`",
+        f"- Remove edit mean CI: `{summary['remove_delta_q_edit_ci']}`",
+        f"- Add Jaccard mean CI: `{summary['add_delta_q_jaccard_ci']}`",
+        f"- Add edit mean CI: `{summary['add_delta_q_edit_ci']}`",
         "",
         "## Leave One Out",
         "",
@@ -714,6 +718,41 @@ def write_pooled_report(
             f"{counts['correctly_omitted']} | "
             f"{counts['harmful_addition']} |"
         )
+    lines.extend(
+        [
+            "",
+            "## Mean Delta Quality Confidence Intervals",
+            "",
+            "| Scope | Metric | Mean | 95% bootstrap low | 95% bootstrap high |",
+            "| :--- | :--- | ---: | ---: | ---: |",
+        ]
+    )
+    for transition in summary["transition_summaries"]:
+        for scope, metric, key in (
+            ("remove", "Jaccard", "remove_delta_q_jaccard_ci"),
+            ("remove", "Edit", "remove_delta_q_edit_ci"),
+            ("add", "Jaccard", "add_delta_q_jaccard_ci"),
+            ("add", "Edit", "add_delta_q_edit_ci"),
+        ):
+            interval = transition[key]
+            if interval["mean"] is not None:
+                lines.append(
+                    f"| {transition['transition_type']} {scope} | {metric} | "
+                    f"{interval['mean']:+.4f} | {interval['ci_low']:+.4f} | "
+                    f"{interval['ci_high']:+.4f} |"
+                )
+    for scope, metric, key in (
+        ("remove", "Jaccard", "pooled_remove_jaccard_ci"),
+        ("remove", "Edit", "pooled_remove_edit_ci"),
+        ("add", "Jaccard", "pooled_add_jaccard_ci"),
+        ("add", "Edit", "pooled_add_edit_ci"),
+    ):
+        interval = summary[key]
+        if interval["mean"] is not None:
+            lines.append(
+                f"| pooled {scope} | {metric} | {interval['mean']:+.4f} | "
+                f"{interval['ci_low']:+.4f} | {interval['ci_high']:+.4f} |"
+            )
     for title, key in (
         ("Pooled Leave-One-Out Jaccard Correlations", "pooled_remove_jaccard_correlations"),
         ("Pooled Leave-One-Out Edit Correlations", "pooled_remove_edit_correlations"),
